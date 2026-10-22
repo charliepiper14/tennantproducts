@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;font:14px system-ui,sans-serif}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<title>Tennant Weekly Call Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+/* Layout: full-height scroll deck, fixed left rail of slide ticks, fixed utility bar
+   top right (script toggle + rehearsal clock). Committed single dark theme, matching
+   the Tennant reporting system: navy ground, gold accent, DM Sans display, Inter body. */
+:root{
+  --ink:#0a0f14; --panel:#141f33; --panel-2:#101829; --line:#26385a;
+  --paper:#e9e6dd; --mute:#8e9bad; --gold:#c9a84c; --sage:#8cc0a0; --coral:#dd8a72;
+  --display:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; scroll-snap-type:y proximity; background:var(--ink)}
+body{margin:0; background:var(--ink); color:var(--paper); font-family:var(--body);
+     font-weight:300; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.slide{min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+       scroll-snap-align:start; position:relative;
+       padding-block:84px 68px;
+       padding-left:max(16px,env(safe-area-inset-left,0px));
+       padding-right:max(16px,env(safe-area-inset-right,0px));
+       border-bottom:1px solid var(--line)}
+.inner{width:100%; max-width:1080px; margin:0 auto}
+
+.eb{display:block; font-family:var(--display); font-size:11px; font-weight:700;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:14px}
+h1{font-family:var(--display); font-weight:700; letter-spacing:-.035em; line-height:1.02;
+   font-size:clamp(40px,7.4vw,86px); margin:0; text-wrap:balance}
+h2{font-family:var(--display); font-weight:700; letter-spacing:-.02em; line-height:1.08;
+   font-size:clamp(26px,3.9vw,44px); margin:0 0 20px; text-wrap:balance}
+h3{font-family:var(--display); font-weight:700; font-size:clamp(15px,1.7vw,19px);
+   margin:30px 0 12px; letter-spacing:-.01em}
+p{font-size:clamp(14px,1.55vw,16.5px); line-height:1.62; color:#cfd6e0; margin:0 0 14px; max-width:68ch}
+.lede{font-size:clamp(15px,1.8vw,19px); line-height:1.58; color:#dfe4ec; max-width:60ch}
+b,strong{font-weight:600; color:var(--paper)}
+.sm{font-size:13px; line-height:1.55; color:var(--mute); max-width:70ch}
+
+/* ---- cover ---- */
+.cover{justify-content:space-between; padding-block:90px 76px}
+.cv-brand{font-family:var(--display); font-size:12px; font-weight:700;
+          letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.cv-rule{display:block; width:72px; height:2px; background:var(--gold); margin-top:20px}
+.cv-dates{color:var(--mute); font-size:clamp(14px,1.6vw,17px); margin-top:26px; line-height:1.6}
+.cv-foot{color:var(--mute); font-size:13.5px; line-height:1.7}
+.cv-foot b{display:block; font-family:var(--display); font-weight:500; font-size:15px; color:var(--paper)}
+
+/* ---- stat tiles ---- */
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:14px; margin:4px 0 8px}
+.tile{background:var(--panel); padding:22px 24px; min-width:0; border-top:2px solid transparent}
+.tile.good{border-top-color:var(--sage)}
+.tile.warn{border-top-color:var(--coral)}
+.tile.key{border-top-color:var(--gold)}
+.t-lab{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:12px}
+.t-val{font-family:var(--display); font-weight:700; font-size:clamp(30px,4.6vw,46px);
+       letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums}
+.t-note{font-size:12.5px; color:var(--mute); margin-top:11px; line-height:1.45}
+.t-note.g{color:var(--sage)} .t-note.r{color:var(--coral)}
+
+/* ---- tables ---- */
+.tw{overflow-x:auto; margin:6px 0 4px}
+table{width:100%; border-collapse:collapse; font-size:clamp(12.5px,1.4vw,14.5px); min-width:460px}
+th{font-family:var(--display); font-size:10px; font-weight:700; letter-spacing:.12em;
+   text-transform:uppercase; color:var(--mute); text-align:right; padding:0 0 10px 14px;
+   border-bottom:1px solid var(--line); white-space:nowrap}
+th:first-child,td:first-child{text-align:left; padding-left:0}
+td{text-align:right; padding:12px 0 12px 14px; border-bottom:1px solid #1a2740;
+   color:#cfd6e0; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.tot td{border-top:1px solid var(--line); border-bottom:none; color:var(--paper); font-weight:500}
+.up{color:var(--sage)} .dn{color:var(--coral)} .ok{color:var(--sage); font-weight:600}
+
+/* ---- comparison bars ---- */
+.cmp{display:flex; flex-direction:column; gap:18px; background:var(--panel); padding:24px; margin:4px 0}
+.cr{display:grid; grid-template-columns:minmax(120px,170px) 1fr 54px; align-items:center; gap:16px}
+.cr-l{font-size:13.5px; color:#cfd6e0; min-width:0}
+.cr-bars{display:flex; flex-direction:column; gap:6px; min-width:0}
+.cr-row{display:flex; align-items:center; gap:10px; height:20px}
+.cr-now{height:100%; background:var(--gold); min-width:3px}
+.cr-prev{height:100%; background:var(--line); min-width:3px}
+.cr-v{font-family:var(--display); font-weight:700; font-size:13.5px; white-space:nowrap;
+      font-variant-numeric:tabular-nums}
+.cr-v.dim{color:var(--mute); font-weight:500}
+.cr-d{text-align:right; font-size:13px; font-weight:600; font-variant-numeric:tabular-nums}
+
+/* ---- day bars ---- */
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end;
+      background:var(--panel); padding:26px 22px 18px; margin:4px 0}
+.day{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0}
+.d-r{font-family:var(--display); font-weight:700; font-size:clamp(11px,1.3vw,14px);
+     font-variant-numeric:tabular-nums}
+.d-bar{width:100%; background:var(--gold); border-radius:1px 1px 0 0; min-height:3px}
+.d-bar.lo{background:#4d5f7f}
+.d-lab{font-size:11px; color:var(--mute); white-space:nowrap}
+.d-cost{font-size:10px; color:#5f6e85; font-variant-numeric:tabular-nums}
+
+/* ---- notes / boxes ---- */
+.note{background:var(--panel); border-left:3px solid var(--gold); padding:17px 20px;
+      font-size:clamp(13px,1.45vw,14.5px); line-height:1.6; color:#dfe4ec; margin-top:18px}
+.note.warn{border-left-color:var(--coral)}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px; margin-top:18px}
+.box{background:var(--panel); padding:18px 20px; min-width:0}
+.box h4{font-family:var(--display); font-size:14.5px; font-weight:700; margin:0 0 7px}
+.box p{font-size:13px; margin:0; color:#bcc5d3}
+.box.good{border-top:2px solid var(--sage)}
+.box.warn{border-top:2px solid var(--coral)}
+
+/* ---- ask list ---- */
+.asks{display:flex; flex-direction:column; gap:0; margin-top:8px}
+.ask{display:grid; grid-template-columns:38px 1fr; gap:0 18px; padding:16px 0;
+     border-bottom:1px solid #1a2740}
+.ask:last-child{border-bottom:none}
+.ask-n{font-family:var(--display); font-weight:700; font-size:14px; color:var(--gold); padding-top:2px}
+.ask-t{font-family:var(--display); font-weight:700; font-size:16px; margin-bottom:3px}
+.ask-w{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:7px}
+.ask p{font-size:13.5px; margin:0}
+
+/* ---- speaker notes ---- */
+.sn{display:none; margin-top:26px; border-top:1px solid var(--line); padding-top:18px}
+body.notes .sn{display:block}
+.sn-h{display:flex; align-items:baseline; gap:12px; margin-bottom:10px; flex-wrap:wrap}
+.sn-k{font-family:var(--display); font-size:10px; font-weight:700; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--gold)}
+.sn-t{font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums}
+.sn p{font-size:clamp(13.5px,1.5vw,15.5px); line-height:1.68; color:#d6dce6; max-width:72ch; margin:0}
+
+/* ---- chrome ---- */
+.rail{position:fixed; left:max(10px,env(safe-area-inset-left,0px));
+      top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:9px; z-index:20}
+.rail a{display:block; width:7px; height:7px; border-radius:50%; background:#2b3b58;
+        transition:background .2s, transform .2s}
+.rail a:hover,.rail a:focus-visible{background:var(--mute); transform:scale(1.35)}
+.rail a[aria-current="true"]{background:var(--gold); transform:scale(1.4)}
+@media (max-width:760px){.rail{display:none}}
+
+.bar{position:fixed; z-index:30; display:flex; gap:8px; align-items:center;
+     top:env(safe-area-inset-top,0px); right:0;
+     padding-top:12px; padding-right:max(12px,env(safe-area-inset-right,0px))}
+.btn{font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.1em;
+     text-transform:uppercase; color:var(--mute); background:var(--panel-2);
+     border:1px solid var(--line); padding:9px 13px; cursor:pointer; border-radius:2px}
+.btn:hover{color:var(--paper); border-color:var(--mute)}
+.btn[aria-pressed="true"]{color:var(--ink); background:var(--gold); border-color:var(--gold)}
+.clock{font-family:var(--display); font-weight:700; font-size:13px; color:var(--paper);
+       background:var(--panel-2); border:1px solid var(--line); padding:8px 12px;
+       font-variant-numeric:tabular-nums; border-radius:2px; min-width:66px; text-align:center}
+.clock.over{color:var(--coral); border-color:var(--coral)}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+
+.pgn{position:absolute; bottom:26px; right:max(16px,env(safe-area-inset-right,0px));
+     font-family:var(--display); font-size:11px; font-weight:500; color:#4e5c74;
+     font-variant-numeric:tabular-nums}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+             background:var(--ink); z-index:29}
+</style>
+</head>
+<body>
+
+
+<nav class="rail" aria-label="Slides">
+  <a href="#s1" aria-label="Slide 1"></a><a href="#s2" aria-label="Slide 2"></a>
+  <a href="#s3" aria-label="Slide 3"></a><a href="#s4" aria-label="Slide 4"></a>
+  <a href="#s5" aria-label="Slide 5"></a><a href="#s6" aria-label="Slide 6"></a>
+  <a href="#s7" aria-label="Slide 7"></a><a href="#s8" aria-label="Slide 8"></a>
+  <a href="#s9" aria-label="Slide 9"></a><a href="#s10" aria-label="Slide 10"></a>
+  <a href="#s11" aria-label="Slide 11"></a><a href="#s12" aria-label="Slide 12"></a>
+</nav>
+
+<div class="bar">
+  <button class="btn" id="notesBtn" aria-pressed="false">Script</button>
+  <button class="clock" id="clock" title="Rehearsal clock, target 5:00">0:00</button>
+</div>
+
+<!-- 1 -->
+<section class="slide cover" id="s1">
+  <div class="inner"><span class="cv-brand">Tennant Products</span><span class="cv-rule"></span></div>
+  <div class="inner">
+    <h1>Both floors<br>cleared, and<br>the page<br>is working.</h1>
+    <p class="cv-dates">Google Ads weekly review &nbsp;&middot;&nbsp; 11 to 17 October 2026<br>
+       With month to date and where this week sits</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Open</span><span class="sn-t">0:00 to 0:10</span></div>
+      <p>Thanks both. Five minutes on last week, then I will stop and take questions. This is the week of the 11th to the 17th, and I will touch on where this week is sitting at the end.</p></div>
+  </div>
+  <div class="inner"><p class="cv-foot"><b>Charles Piper</b>Prepared for Terri Tennant and John Wilkinson &middot; 22 October 2026</p></div>
+  <span class="pgn">01</span>
+</section>
+
+<!-- 2 -->
+<section class="slide" id="s2">
+  <div class="inner">
+    <span class="eb">The week</span>
+    <h2>Three numbers</h2>
+    <div class="tiles">
+      <div class="tile key"><div class="t-lab">Return on ad spend</div><div class="t-val">8.70x</div>
+        <div class="t-note g">Floor is 6.0x</div></div>
+      <div class="tile good"><div class="t-lab">Conversions</div><div class="t-val">+22.6%</div>
+        <div class="t-note g">38.00 against 31.00</div></div>
+      <div class="tile"><div class="t-lab">Spend</div><div class="t-val">$669.52</div>
+        <div class="t-note">0.4% below last week</div></div>
+    </div>
+    <p class="lede">The account did meaningfully more work on the same money. New customers came in at <b>$57.37</b> each against a ceiling of $95.00.</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 2</span><span class="sn-t">0:10 to 0:40</span></div>
+      <p>Three numbers to start. Return on ad spend, 8.70x, against the 6.0x floor we set together. Conversions up 22.6%. And spend was flat, down four tenths of a percent. So the account did meaningfully more work on the same money. New customers came in at fifty seven dollars each against a ceiling of ninety five.</p></div>
+  </div>
+  <span class="pgn">02</span>
+</section>
+
+<!-- 3 -->
+<section class="slide" id="s3">
+  <div class="inner">
+    <span class="eb">Validation</span>
+    <h2>Two floors, two systems</h2>
+    <p class="lede">Google marks its own homework, so every week is measured twice. Both tests cleared independently.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Measure</th><th>This week</th><th>Floor</th><th>Headroom</th></tr></thead>
+      <tbody>
+        <tr><td>Google attributed return</td><td><b>8.70x</b></td><td>6.0x</td><td class="ok">+45%</td></tr>
+        <tr><td>Shopify last non-direct click</td><td><b>8.51x</b></td><td>3.5x</td><td class="ok">+143%</td></tr>
+        <tr><td>Cost per new customer</td><td><b>$57.37</b></td><td>$95.00</td><td class="ok">40% under</td></tr>
+      </tbody></table></div>
+    <div class="note">Shopify is the harder test. It only credits the last click before the order and ignores every assist Google counts. Clearing both matters more than either number on its own.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 3</span><span class="sn-t">0:40 to 1:05</span></div>
+      <p>We measure against two floors, deliberately, because Google marks its own homework. Google's own attribution says 8.70x against a 6.0x floor. Shopify's last non-direct click, which is the harder test because it ignores every assist, says 8.51x against a 3.5x floor. Both clear independently. That matters more to me than either number on its own.</p></div>
+  </div>
+  <span class="pgn">03</span>
+</section>
+
+<!-- 4 -->
+<section class="slide" id="s4">
+  <div class="inner">
+    <span class="eb">Underneath</span>
+    <h2>What moved</h2>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>11 to 17 Oct</th><th>4 to 10 Oct</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>Spend</td><td>$669.52</td><td>$672.10</td><td class="up">-0.4%</td></tr>
+        <tr><td>Impressions</td><td>21,779</td><td>15,859</td><td class="up">+37.3%</td></tr>
+        <tr><td>Clicks</td><td>311</td><td>306</td><td class="up">+1.6%</td></tr>
+        <tr><td>Conversions</td><td>38.00</td><td>31.00</td><td class="up">+22.6%</td></tr>
+        <tr><td>New customers</td><td>11.67</td><td>8.33</td><td class="up">+40.1%</td></tr>
+        <tr class="tot"><td>Conversion value</td><td>$5,825.46</td><td>$6,818.11</td><td class="dn">-14.6%</td></tr>
+      </tbody></table></div>
+    <div class="note"><b>That last line, directly.</b> Conversion value arrives late. The 4 to 10 October week was reported to you at $6,190.11 and 9.21x. It has since settled at $6,818.11 and 10.14x, an extra $628.00 landing after we published. Third week running. Treat 8.70x as a floor, not a final number.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 4</span><span class="sn-t">1:05 to 1:30</span></div>
+      <p>Underneath the headline. Impressions up 37%, clicks roughly flat, conversions up 22.6%, new customers up 40%. The one line that looks negative is conversion value, down 14.6%, and I want to deal with that directly rather than let it sit. Value arrives late. Last week I reported 9.21x to you. It has since settled at 10.14x, an extra six hundred and twenty eight dollars landing after we published. That is the third week running. So read 8.70x as a floor.</p></div>
+  </div>
+  <span class="pgn">04</span>
+</section>
+
+<!-- 5 -->
+<section class="slide" id="s5">
+  <div class="inner">
+    <span class="eb">Pacing</span>
+    <h2>Day by day</h2>
+    <div class="days">
+      <div class="day"><span class="d-r">9.0x</span><div class="d-bar" style="height:140px"></div><span class="d-lab">Sun 11</span><span class="d-cost">$128</span></div>
+      <div class="day"><span class="d-r">16.4x</span><div class="d-bar" style="height:168px"></div><span class="d-lab">Mon 12</span><span class="d-cost">$84</span></div>
+      <div class="day"><span class="d-r">3.2x</span><div class="d-bar lo" style="height:40px"></div><span class="d-lab">Tue 13</span><span class="d-cost">$101</span></div>
+      <div class="day"><span class="d-r">12.3x</span><div class="d-bar" style="height:113px"></div><span class="d-lab">Wed 14</span><span class="d-cost">$75</span></div>
+      <div class="day"><span class="d-r">5.7x</span><div class="d-bar lo" style="height:84px"></div><span class="d-lab">Thu 15</span><span class="d-cost">$121</span></div>
+      <div class="day"><span class="d-r">13.9x</span><div class="d-bar" style="height:136px"></div><span class="d-lab">Fri 16</span><span class="d-cost">$81</span></div>
+      <div class="day"><span class="d-r">3.0x</span><div class="d-bar lo" style="height:29px"></div><span class="d-lab">Sat 17</span><span class="d-cost">$80</span></div>
+    </div>
+    <p class="sm">Bar height is conversion value. Figure above is that day's return. Figure below is spend.</p>
+    <div class="cols">
+      <div class="box good"><h4>Monday was the month's best day</h4><p>$83.99 returned $1,378.00. Monday and Friday together took 24.6% of the week's spend and produced 42.8% of its value.</p></div>
+      <div class="box"><h4>No day hit a wall</h4><p>Daily spend ranged $75.01 to $127.98. Tuesday and Saturday are the two days most likely still to gain value.</p></div>
+    </div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 5</span><span class="sn-t">1:30 to 1:50</span></div>
+      <p>By day, four of the seven cleared 9x and two cleared 13x. Monday and Friday took a quarter of the spend and produced 43% of the value. No day hit a budget wall. Tuesday and Saturday are the soft ones, and they are also the two most likely to pick up late value.</p></div>
+  </div>
+  <span class="pgn">05</span>
+</section>
+
+<!-- 6 -->
+<section class="slide" id="s6">
+  <div class="inner">
+    <span class="eb">Campaigns</span>
+    <h2>Where the money worked</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Campaign</th><th>Spend</th><th>Value</th><th>Return</th><th>New cust.</th><th>Cost per new</th></tr></thead>
+      <tbody>
+        <tr><td>Performance Max</td><td>$351.01</td><td>$3,561.43</td><td><b>10.15x</b></td><td>10.00</td><td class="ok">$35.10</td></tr>
+        <tr><td>Branded search</td><td>$272.26</td><td>$2,239.03</td><td><b>8.22x</b></td><td>1.67</td><td>$163.03</td></tr>
+        <tr><td>Dynamic search</td><td>$46.25</td><td>$25.00</td><td class="dn">0.54x</td><td>0.00</td><td>n/a</td></tr>
+        <tr class="tot"><td><b>Account</b></td><td><b>$669.52</b></td><td><b>$5,825.46</b></td><td><b>8.70x</b></td><td><b>11.67</b></td><td><b>$57.37</b></td></tr>
+      </tbody></table></div>
+    <div class="cols">
+      <div class="box good"><h4>Performance Max is the engine</h4><p>52.4% of spend, 61.1% of value, 85.7% of new customers, at $35.10 each. Impressions grew 40.4% on 2.9% more spend.</p></div>
+      <div class="box"><h4>Branded worked harder on less</h4><p>Spend down 3.5%, value up 13.3%, conversion rate from 12.15% to 19.08%.</p></div>
+      <div class="box"><h4>Dynamic had an off week</h4><p>One conversion short is the whole story at $46.25. Already back to 4.19x this week.</p></div>
+    </div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 6</span><span class="sn-t">1:50 to 2:20</span></div>
+      <p>Three campaigns ran. Performance Max did the heavy lifting: 52% of spend, 61% of value, and 86% of the new customers, at thirty five dollars each. Branded returned 8.22x and lifted its conversion rate from 12% to 19%, so it is spending less and winning better traffic. The dynamic campaign had a poor week at 0.54x. It is seven percent of spend, it was one conversion short, and it is already back to 4.19x this week. Nothing to do there.</p></div>
+  </div>
+  <span class="pgn">06</span>
+</section>
+
+<!-- 7 -->
+<section class="slide" id="s7">
+  <div class="inner">
+    <span class="eb">Lugol&rsquo;s iodine</span>
+    <h2>The rebuilt page tripled its add to cart rate</h2>
+    <p class="lede">John, the page you rebuilt went live. Fewer people landed on it and far more of them put something in a basket.</p>
+    <div class="cmp">
+      <div class="cr"><div class="cr-l">Add to cart rate</div>
+        <div class="cr-bars">
+          <div class="cr-row"><div class="cr-now" style="width:100%"></div><span class="cr-v">7.08%</span></div>
+          <div class="cr-row"><div class="cr-prev" style="width:33.3%"></div><span class="cr-v dim">2.36%</span></div>
+        </div><div class="cr-d up">+200%</div></div>
+      <div class="cr"><div class="cr-l">Reached checkout rate</div>
+        <div class="cr-bars">
+          <div class="cr-row"><div class="cr-now" style="width:100%"></div><span class="cr-v">6.80%</span></div>
+          <div class="cr-row"><div class="cr-prev" style="width:31.3%"></div><span class="cr-v dim">2.13%</span></div>
+        </div><div class="cr-d up">+219%</div></div>
+      <div class="cr"><div class="cr-l">Sessions</div>
+        <div class="cr-bars">
+          <div class="cr-row"><div class="cr-now" style="width:83.5%"></div><span class="cr-v">353</span></div>
+          <div class="cr-row"><div class="cr-prev" style="width:100%"></div><span class="cr-v dim">423</span></div>
+        </div><div class="cr-d dn">-17%</div></div>
+    </div>
+    <p class="sm">Gold is 11 to 17 October, grey beneath is 4 to 10 October. Each measure scaled to its own range.</p>
+    <div class="note"><b>It is not a traffic effect.</b> Sessions fell 16.5% while cart additions went from 10 to 25. For context the homepage converts to cart at 16.79%, but that is mostly returning customers. This page takes the coldest traffic on the site and converts it at 7.08%.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 7</span><span class="sn-t">2:20 to 3:05</span></div>
+      <p>This is the result of the week. John, the page you rebuilt went live and the add to cart rate went from 2.36% to 7.08%. It tripled. Reached checkout tripled as well, 2.13 up to 6.80. And it did that on seventeen percent fewer sessions, so this is not a traffic effect, it is the page. For context, the homepage converts to cart at nearly 17%, but that is mostly returning customers who already know you. Your page is taking the coldest traffic on the site and converting it at seven percent. That is the number that made the cold acquisition campaign worth building.</p></div>
+  </div>
+  <span class="pgn">07</span>
+</section>
+
+<!-- 8 -->
+<section class="slide" id="s8">
+  <div class="inner">
+    <span class="eb">The gap</span>
+    <h2>Demand we are not serving</h2>
+    <p class="lede">In the same week, non brand iodine searches produced <b>103 impressions</b> and took <b>zero clicks and zero spend</b>. We did not enter the auction.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Search term</th><th>Impressions</th><th>Clicks</th><th>Spend</th></tr></thead>
+      <tbody>
+        <tr><td>lugol&rsquo;s iodine</td><td>47</td><td>0</td><td>$0.00</td></tr>
+        <tr><td>iodine plus</td><td>5</td><td>0</td><td>$0.00</td></tr>
+        <tr><td>iodine</td><td>3</td><td>0</td><td>$0.00</td></tr>
+        <tr><td>lugol&rsquo;s iodine benefits</td><td>3</td><td>0</td><td>$0.00</td></tr>
+        <tr><td>All other non brand iodine terms</td><td>45</td><td>0</td><td>$0.00</td></tr>
+      </tbody></table></div>
+    <div class="note">Meanwhile Lugol&rsquo;s Iodine Plus sold <b>84 units</b> in the week, up 27.0%, the highest unit count in the business. A page that converts, a product that is selling, and category demand going to somebody else.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 8</span><span class="sn-t">3:05 to 3:30</span></div>
+      <p>And here is the gap on the other side of it. In the same week, non brand iodine searches, people typing lugol's iodine into Google, produced a hundred and three impressions and took zero clicks and zero spend. We did not enter the auction. Meanwhile the product sold eighty four units, the highest unit count in the business. So a page that converts, a product that is selling, and category demand going to somebody else.</p></div>
+  </div>
+  <span class="pgn">08</span>
+</section>
+
+<!-- 9 -->
+<section class="slide" id="s9">
+  <div class="inner">
+    <span class="eb">Acquisition</span>
+    <h2>Google is acquiring at twice the store rate</h2>
+    <div class="tiles">
+      <div class="tile good"><div class="t-lab">Google paid, new share</div><div class="t-val">32.1%</div>
+        <div class="t-note">of its orders this week</div></div>
+      <div class="tile"><div class="t-lab">Store, all channels</div><div class="t-val">18.4%</div>
+        <div class="t-note">same week</div></div>
+      <div class="tile key"><div class="t-lab">Cost per new customer</div><div class="t-val">$57.37</div>
+        <div class="t-note g">Ceiling is $95.00</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>New customers as a share of orders</th><th>This week</th><th>Month to date</th></tr></thead>
+      <tbody>
+        <tr><td>Google paid</td><td><b>32.1%</b></td><td><b>35.8%</b></td></tr>
+        <tr><td>Store, all channels</td><td>18.4%</td><td>19.8%</td></tr>
+        <tr class="tot"><td>Google advantage</td><td class="ok">1.7x</td><td class="ok">1.8x</td></tr>
+      </tbody></table></div>
+    <div class="note"><b>On the 65% target.</b> Branded is 41.2% of month to date spend and is not an acquisition channel by design, it defends the name. Every campaign is inside the $95.00 ceiling. The constraint is not efficiency. It is that until this week there was no campaign built purely to find people who have never heard of Tennant Products.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 9</span><span class="sn-t">3:30 to 4:05</span></div>
+      <p>John, on your 65% target. We are not there. But Google paid is bringing in new customers at 32% of its orders against a store average of 18%. Month to date it is 36% against 20%. So Google is running at nearly twice the rate of the business as a whole, and every campaign sits inside the ninety five dollar ceiling. The constraint is not efficiency. It is that until this week there was no campaign in the account built purely to find people who have never heard of you.</p></div>
+  </div>
+  <span class="pgn">09</span>
+</section>
+
+<!-- 10 -->
+<section class="slide" id="s10">
+  <div class="inner">
+    <span class="eb">Context and this week</span>
+    <h2>October, and two things I am on</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Per day, normalised</th><th>1 to 21 Oct</th><th>September</th><th>Change</th></tr></thead>
+      <tbody>
+        <tr><td>Spend</td><td>$93.66</td><td>$98.81</td><td>-5.2%</td></tr>
+        <tr><td>Conversion value</td><td>$772.76</td><td>$972.71</td><td class="dn">-20.6%</td></tr>
+        <tr><td>Conversions</td><td>4.76</td><td>4.47</td><td class="up">+6.6%</td></tr>
+      </tbody></table></div>
+    <p class="sm">October is 21 days against September's 30, so raw totals mislead. October's last two weeks have not finished maturing, so the value gap is narrower than it reads.</p>
+    <div class="cols">
+      <div class="box warn"><h4>Branded is capped by budget</h4><p>Share lost to budget went 8.10% to 39.64% in a week. Cost per click went $2.64 to $3.95. Somebody is bidding harder on the name. Budget moved to $55.00 a day for fourteen days, measured on return.</p></div>
+      <div class="box warn"><h4>Performance Max impressions fell</h4><p>Down 77.4% since the 18th, cost per click up 116%. Most likely a Merchant Center feed issue: one disapproval and nine products with no campaign coverage. Being fixed this week.</p></div>
+    </div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 10</span><span class="sn-t">4:05 to 4:35</span></div>
+      <p>Month to date, normalised per day because October is twenty one days against September's thirty. Spend down five percent, value down twenty one, conversions up seven. Two things I am already on. Branded is now capped by its budget. Share lost to budget went from eight percent to forty in a single week and cost per click went from two sixty four to three ninety five, so somebody is bidding harder on your name. I have moved that to fifty five a day for a fortnight. And Performance Max impressions dropped seventy seven percent from the eighteenth, which looks like a Merchant Center feed problem, one disapproval and nine products with no campaign coverage. That is my week.</p></div>
+  </div>
+  <span class="pgn">10</span>
+</section>
+
+<!-- 11 -->
+<section class="slide" id="s11">
+  <div class="inner">
+    <span class="eb">Now live</span>
+    <h2>The cold acquisition campaign</h2>
+    <div class="tiles">
+      <div class="tile key"><div class="t-lab">Ads running</div><div class="t-val">5</div>
+        <div class="t-note g">All rated Excellent</div></div>
+      <div class="tile"><div class="t-lab">Video assets</div><div class="t-val">24</div>
+        <div class="t-note">Four aspect ratios per angle</div></div>
+      <div class="tile"><div class="t-lab">Daily budget</div><div class="t-val">$35</div>
+        <div class="t-note">Untouched for 14 days</div></div>
+    </div>
+    <p class="lede">Demand Gen, pointed at the rebuilt Lugol&rsquo;s page, targeting a lookalike of your existing buyers plus iodine intent. Five creative angles so we learn which story works, not just whether the channel does.</p>
+    <div class="note">It runs unedited until 4 November. Every change restarts the learning period, and at this budget that is expensive. First real numbers land in next week&rsquo;s report.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 11</span><span class="sn-t">4:35 to 5:00</span></div>
+      <p>The cold acquisition campaign is built and approved. Five ads across five creative angles, twenty four videos covering all four aspect ratios, every one rated Excellent on ad strength. Thirty five a day against a lookalike of your buyers, pointed at the page we just talked about. It runs untouched for fourteen days, because every edit restarts the learning period. First real numbers in next week's report.</p></div>
+  </div>
+  <span class="pgn">11</span>
+</section>
+
+<!-- 12 -->
+<section class="slide" id="s12">
+  <div class="inner">
+    <span class="eb">Over to you</span>
+    <h2>Three things I need</h2>
+    <div class="asks">
+      <div class="ask"><div class="ask-n">01</div><div>
+        <div class="ask-t">Confirm the testimonial</div><div class="ask-w">Terri &middot; before 28 October</div>
+        <p>Angle 6 is the customer story. It is built and paused. The FTC rules require a testimonial to reflect a real customer's genuine experience. If those words came from an actual customer it runs with a short on screen disclosure. If they were written for the piece I leave it off and the other five carry the campaign.</p></div></div>
+      <div class="ask"><div class="ask-n">02</div><div>
+        <div class="ask-t">Gross margin by product</div><div class="ask-w">Terri &middot; when convenient</div>
+        <p>Cost per new customer is $57.37 and well inside the ceiling. Margin by SKU is what tells us whether that is genuinely profitable rather than simply efficient, and it lets us set a different acquisition ceiling per product.</p></div></div>
+      <div class="ask"><div class="ask-n">03</div><div>
+        <div class="ask-t">What you need on Meta</div><div class="ask-w">Terri and John &middot; no deadline</div>
+        <p>No rush at all. Tell me what would help you decide and I will put it together: budget options, a first month outline, or how it would sit alongside what Google is already doing.</p></div></div>
+    </div>
+    <div class="note">Next review covers 18 to 24 October, issued 28 October. It carries the first full week of Demand Gen, add to cart rate by source, and the resolution on Performance Max.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Close</span><span class="sn-t">5:00 to 5:30</span></div>
+      <p>Three things from you. Terri, angle six is the customer story. It is built and paused. The FTC rules need a testimonial to be a real customer's words, so I need you to confirm whether they are. If yes it runs with a disclosure, if not I leave it off and the other five carry it. Second, margin by product when you get a chance, so I can tell you whether fifty seven dollars a customer is actually profitable rather than just efficient. And on Meta, genuinely no rush, but tell me what you need to make that decision and I will put it together. That is me. Questions?</p></div>
+  </div>
+  <span class="pgn">12</span>
+</section>
+
+<script>
+(function(){
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots   = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+
+  /* active dot */
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if (!en.isIntersecting) return;
+        var i = slides.indexOf(en.target);
+        dots.forEach(function(d, j){ d.setAttribute('aria-current', j === i ? 'true' : 'false'); });
+      });
+    }, { threshold: 0.5 });
+    slides.forEach(function(s){ io.observe(s); });
+  }
+
+  /* keyboard navigation */
+  function current(){
+    var best = 0, bd = Infinity;
+    slides.forEach(function(s, i){
+      var d = Math.abs(s.getBoundingClientRect().top);
+      if (d < bd) { bd = d; best = i; }
+    });
+    return best;
+  }
+  document.addEventListener('keydown', function(ev){
+    if (ev.target && /^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    var i = current(), go = null;
+    if (ev.key === 'ArrowDown' || ev.key === 'PageDown' || ev.key === ' ') go = i + 1;
+    if (ev.key === 'ArrowUp'   || ev.key === 'PageUp')   go = i - 1;
+    if (ev.key === 'Home') go = 0;
+    if (ev.key === 'End')  go = slides.length - 1;
+    if (go === null) return;
+    go = Math.max(0, Math.min(slides.length - 1, go));
+    ev.preventDefault();
+    slides[go].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  /* script toggle, remembered per viewer where storage allows */
+  var btn = document.getElementById('notesBtn');
+  function setNotes(on){
+    document.body.classList.toggle('notes', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    try { localStorage.setItem('tp_notes', on ? '1' : '0'); } catch (e) {}
+  }
+  var start = false;
+  try { start = localStorage.getItem('tp_notes') === '1'; } catch (e) {}
+  setNotes(start);
+  btn.addEventListener('click', function(){ setNotes(!document.body.classList.contains('notes')); });
+
+  /* rehearsal clock, target five minutes */
+  var clock = document.getElementById('clock'), t0 = null, tick = null;
+  function paint(){
+    var s = t0 ? Math.floor((Date.now() - t0) / 1000) : 0;
+    clock.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    clock.classList.toggle('over', s > 300);
+  }
+  clock.addEventListener('click', function(){
+    if (tick) { clearInterval(tick); tick = null; t0 = null; paint(); return; }
+    t0 = Date.now(); paint(); tick = setInterval(paint, 250);
+  });
+})();
+</script>
+
+</body>
+</html>
