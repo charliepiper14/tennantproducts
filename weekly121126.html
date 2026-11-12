@@ -163,8 +163,7 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
   <a href="#s13" aria-label="Slide 13"></a><a href="#s14" aria-label="Slide 14"></a>
 </nav>
 <div class="bar">
-  <button class="btn" id="notesBtn" aria-pressed="false">Script</button>
-  <button class="clock" id="clock" title="Rehearsal clock, target 7:00">0:00</button>
+  <button class="clock" id="clock" title="Rehearsal clock">0:00</button>
 </div>
 
 <!-- 1 -->
@@ -512,13 +511,6 @@ body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-in
     go=Math.max(0,Math.min(slides.length-1,go)); ev.preventDefault();
     slides[go].scrollIntoView({behavior:'smooth',block:'start'});
   });
-  var btn=document.getElementById('notesBtn');
-  function setNotes(on){ document.body.classList.toggle('notes',on);
-    btn.setAttribute('aria-pressed',on?'true':'false');
-    try{ localStorage.setItem('tp_notes_nov',on?'1':'0'); }catch(e){} }
-  var start=false; try{ start=localStorage.getItem('tp_notes_nov')==='1'; }catch(e){}
-  setNotes(start);
-  btn.addEventListener('click',function(){ setNotes(!document.body.classList.contains('notes')); });
   var clock=document.getElementById('clock'), t0=null, tick=null;
   function paint(){ var s=t0?Math.floor((Date.now()-t0)/1000):0;
     clock.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
