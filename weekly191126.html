@@ -1,0 +1,435 @@
+<title>Tennant Peak Week Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@300;400;500;600&display=swap">
+
+<style>
+/* Layout: full-height scroll deck, fixed tick rail, utility bar with script toggle
+   and rehearsal clock. Committed dark theme matching the Tennant reporting system. */
+:root{
+  --ink:#0a0f14; --panel:#141f33; --panel-2:#101829; --line:#26385a;
+  --paper:#e9e6dd; --mute:#8e9bad; --gold:#c9a84c; --sage:#8cc0a0; --coral:#dd8a72;
+  --display:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--ink); scroll-padding-top:0}
+body{margin:0; background:var(--ink); color:var(--paper); font-family:var(--body);
+     font-weight:300; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.slide{min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+       position:relative; padding-block:84px 68px;
+       padding-left:max(16px,env(safe-area-inset-left,0px));
+       padding-right:max(16px,env(safe-area-inset-right,0px));
+       border-bottom:1px solid var(--line)}
+.inner{width:100%; max-width:1080px; margin:0 auto}
+
+.eb{display:block; font-family:var(--display); font-size:11px; font-weight:700;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:14px}
+h1{font-family:var(--display); font-weight:700; letter-spacing:-.035em; line-height:1.02;
+   font-size:clamp(38px,6.8vw,80px); margin:0; text-wrap:balance}
+h2{font-family:var(--display); font-weight:700; letter-spacing:-.02em; line-height:1.08;
+   font-size:clamp(25px,3.7vw,42px); margin:0 0 20px; text-wrap:balance}
+h3{font-family:var(--display); font-weight:700; font-size:clamp(15px,1.7vw,19px);
+   margin:28px 0 12px; letter-spacing:-.01em}
+p{font-size:clamp(14px,1.5vw,16px); line-height:1.62; color:#cfd6e0; margin:0 0 14px; max-width:68ch}
+.lede{font-size:clamp(15px,1.75vw,18.5px); line-height:1.58; color:#dfe4ec; max-width:62ch}
+b,strong{font-weight:600; color:var(--paper)}
+.sm{font-size:13px; line-height:1.55; color:var(--mute); max-width:72ch}
+
+.cover{justify-content:space-between; padding-block:90px 76px}
+.cv-brand{font-family:var(--display); font-size:12px; font-weight:700;
+          letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.cv-rule{display:block; width:72px; height:2px; background:var(--gold); margin-top:20px}
+.cv-dates{color:var(--mute); font-size:clamp(14px,1.6vw,17px); margin-top:26px; line-height:1.6}
+.cv-foot{color:var(--mute); font-size:13.5px; line-height:1.7}
+.cv-foot b{display:block; font-family:var(--display); font-weight:500; font-size:15px; color:var(--paper)}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:4px 0 8px}
+.tile{background:var(--panel); padding:20px 22px; min-width:0; border-top:2px solid transparent}
+.tile.good{border-top-color:var(--sage)} .tile.warn{border-top-color:var(--coral)}
+.tile.key{border-top-color:var(--gold)}
+.t-lab{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:11px}
+.t-val{font-family:var(--display); font-weight:700; font-size:clamp(28px,4.3vw,44px);
+       letter-spacing:-.03em; line-height:1; font-variant-numeric:tabular-nums}
+.t-note{font-size:12.5px; color:var(--mute); margin-top:10px; line-height:1.45}
+.t-note.g{color:var(--sage)} .t-note.r{color:var(--coral)}
+
+.tw{overflow-x:auto; margin:6px 0 4px}
+table{width:100%; border-collapse:collapse; font-size:clamp(12.5px,1.35vw,14.5px); min-width:460px}
+th{font-family:var(--display); font-size:10px; font-weight:700; letter-spacing:.12em;
+   text-transform:uppercase; color:var(--mute); text-align:right; padding:0 0 10px 14px;
+   border-bottom:1px solid var(--line); white-space:nowrap}
+th:first-child,td:first-child{text-align:left; padding-left:0}
+td{text-align:right; padding:11px 0 11px 14px; border-bottom:1px solid #1a2740;
+   color:#cfd6e0; font-variant-numeric:tabular-nums; white-space:nowrap}
+tr:last-child td{border-bottom:none}
+tr.tot td{border-top:1px solid var(--line); border-bottom:none; color:var(--paper); font-weight:500}
+.up{color:var(--sage)} .dn{color:var(--coral)} .ok{color:var(--sage); font-weight:600}
+
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end;
+      background:var(--panel); padding:26px 22px 18px; margin:4px 0}
+.day{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0}
+.d-r{font-family:var(--display); font-weight:700; font-size:clamp(11px,1.3vw,14px); font-variant-numeric:tabular-nums}
+.d-bar{width:100%; background:var(--gold); min-height:3px}
+.d-bar.lo{background:#4d5f7f}
+.d-lab{font-size:11px; color:var(--mute); white-space:nowrap}
+.d-cost{font-size:10px; color:#5f6e85; font-variant-numeric:tabular-nums}
+
+.note{background:var(--panel); border-left:3px solid var(--gold); padding:17px 20px;
+      font-size:clamp(13px,1.42vw,14.5px); line-height:1.6; color:#dfe4ec; margin-top:18px}
+.note.warn{border-left-color:var(--coral)}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:14px; margin-top:18px}
+.box{background:var(--panel); padding:18px 20px; min-width:0}
+.box h4{font-family:var(--display); font-size:14.5px; font-weight:700; margin:0 0 7px}
+.box p{font-size:13px; margin:0; color:#bcc5d3}
+.box.good{border-top:2px solid var(--sage)} .box.warn{border-top:2px solid var(--coral)}
+
+.split{display:flex; flex-direction:column; gap:14px; background:var(--panel); padding:22px 24px; margin:6px 0}
+.sp{display:grid; grid-template-columns:minmax(130px,200px) 1fr 86px; align-items:center; gap:16px}
+.sp-l{font-size:13.5px; color:#cfd6e0; min-width:0}
+.sp-t{height:20px; background:#0c1526}
+.sp-f{height:100%; background:var(--gold)}
+.sp-f.bad{background:var(--coral)}
+.sp-v{text-align:right; font-family:var(--display); font-weight:700; font-size:14px; font-variant-numeric:tabular-nums}
+
+.asks{display:flex; flex-direction:column; margin-top:8px}
+.ask{display:grid; grid-template-columns:38px 1fr; gap:0 18px; padding:15px 0; border-bottom:1px solid #1a2740}
+.ask:last-child{border-bottom:none}
+.ask-n{font-family:var(--display); font-weight:700; font-size:14px; color:var(--gold); padding-top:2px}
+.ask-t{font-family:var(--display); font-weight:700; font-size:16px; margin-bottom:3px}
+.ask-w{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:6px}
+.ask p{font-size:13.5px; margin:0}
+
+.sn{display:none; margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
+body.notes .sn{display:block}
+.sn-h{display:flex; align-items:baseline; gap:12px; margin-bottom:10px; flex-wrap:wrap}
+.sn-k{font-family:var(--display); font-size:10px; font-weight:700; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--gold)}
+.sn-t{font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums}
+.sn p{font-size:clamp(13.5px,1.45vw,15px); line-height:1.68; color:#d6dce6; max-width:74ch; margin:0}
+
+.rail{position:fixed; left:max(10px,env(safe-area-inset-left,0px)); top:50%;
+      transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:20}
+.rail a{display:block; width:7px; height:7px; border-radius:50%; background:#2b3b58;
+        transition:background .2s, transform .2s}
+.rail a:hover,.rail a:focus-visible{background:var(--mute); transform:scale(1.35)}
+.rail a[aria-current="true"]{background:var(--gold); transform:scale(1.4)}
+@media (max-width:760px){.rail{display:none}}
+
+.bar{position:fixed; z-index:30; display:flex; gap:8px; align-items:center;
+     top:env(safe-area-inset-top,0px); right:0;
+     padding-top:12px; padding-right:max(12px,env(safe-area-inset-right,0px))}
+.btn{font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.1em;
+     text-transform:uppercase; color:var(--mute); background:var(--panel-2);
+     border:1px solid var(--line); padding:9px 13px; cursor:pointer; border-radius:2px}
+.btn:hover{color:var(--paper); border-color:var(--mute)}
+.btn[aria-pressed="true"]{color:var(--ink); background:var(--gold); border-color:var(--gold)}
+.clock{font-family:var(--display); font-weight:700; font-size:13px; color:var(--paper);
+       background:var(--panel-2); border:1px solid var(--line); padding:8px 12px;
+       font-variant-numeric:tabular-nums; border-radius:2px; min-width:66px; text-align:center}
+.clock.over{color:var(--coral); border-color:var(--coral)}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+.pgn{position:absolute; bottom:26px; right:max(16px,env(safe-area-inset-right,0px));
+     font-family:var(--display); font-size:11px; font-weight:500; color:#4e5c74;
+     font-variant-numeric:tabular-nums}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+             background:var(--ink); z-index:29}
+</style>
+<style>.dn{color:var(--coral)} .sm2{color:var(--mute)}h1{line-height:1.16; padding-bottom:4px}h2{line-height:1.22; padding-bottom:2px}h3{line-height:1.3}.t-val{line-height:1.14}.ask-t{line-height:1.3}.box h4{line-height:1.32}.cv-dates{line-height:1.6}table th{line-height:1.4} table td{line-height:1.45}.pgn{color:#8290a6}.d-cost{color:#8e9bad}.d-bar.bad{background:var(--coral)}.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}.cols+.tw,.tiles+.tw,p+.tw,.lede+.tw{margin-top:20px}.tw+.cols,.tw+.tiles{margin-top:20px}.tw+p,.tw+.lede{margin-top:16px}.cols+.cols,.tiles+.cols{margin-top:14px}.days+p,.days+.lede{margin-top:18px}@media (max-width:620px){.tw table{font-size:12.5px;min-width:520px}.tiles{grid-template-columns:1fr}.days{overflow-x:auto}}</style>
+<nav class="rail" aria-label="Slides"><a href="#s1" title="Open"></a><a href="#s2" title="The week"></a><a href="#s3" title="Why"></a><a href="#s4" title="Branded"></a><a href="#s5" title="Perf Max"></a><a href="#s6" title="Demand Gen"></a><a href="#s7" title="Meta"></a><a href="#s8" title="Meta ads"></a><a href="#s9" title="The store"></a><a href="#s10" title="Attribution"></a><a href="#s11" title="Customers"></a><a href="#s12" title="Last year"></a><a href="#s13" title="The plan"></a><a href="#s14" title="The window"></a><a href="#s15" title="Creative"></a><a href="#s16" title="Ask"></a></nav>
+<div class="bar"><button class="clock" id="clock" title="Rehearsal clock">0:00</button></div>
+<section class="slide cover" id="s1">
+  <div class="inner"><span class="cv-brand">Tennant Products</span><span class="cv-rule"></span></div>
+  <div class="inner">
+    <h1>A soft week,<br>a clear cause,<br>and eight days<br>to peak.</h1>
+    <p class="cv-dates">Paid media review &nbsp;&middot;&nbsp; 8 to 14 November 2026<br>
+    Google Ads and Meta Ads, with the Black Friday plan</p>
+  </div>
+  <div class="inner cv-foot"><span>Terri Robbins and John Robbins</span><span>19 November 2026</span></div>
+  <span class="pgn">01</span>
+</section>
+<section class="slide" id="s2">
+  <div class="inner">
+    <span class="eb">The week</span>
+    <h2>Three numbers, and none of them flatter us</h2>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">Google return</div><div class="t-val">3.90x</div>
+        <div class="t-note">from 8.54x</div></div>
+      <div class="tile"><div class="t-lab">Meta return</div><div class="t-val">2.51x</div>
+        <div class="t-note">from 3.57x</div></div>
+      <div class="tile key"><div class="t-lab">The four campaigns that work</div><div class="t-val">5.20x</div>
+        <div class="t-note">$1,312 returned $6,828</div></div>
+    </div>
+    <p class="lede">Both platforms fell. The cause is not spread across the account, it sits in three lines.
+    Strip those out and the other four campaigns returned <b>5.20x</b> on the week.</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 02</span><span class="sn-t">0:15 to 0:55</span></div><p>Two soft numbers to start with. Google three point nine, down from eight point five. Meta two point five, down from three point six. But I would not read those as the account getting worse, because the fall is not spread out. Three campaigns caused it. The other four took thirteen hundred dollars and returned sixty eight hundred, a five point two. So the question for tonight is not what went wrong with the account. It is what we do about three specific lines, eight days before Black Friday.</p></div>
+  </div><span class="pgn">02</span></section>
+<section class="slide" id="s3">
+  <div class="inner">
+    <span class="eb">The cause</span>
+    <h2>Three lines, $1,181 of the week</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Line</th><th>Spend</th><th>Returned</th><th>Return</th></tr></thead><tbody>
+      <tr><td>Meta cold acquisition</td><td><b>$874.71</b></td><td>$738.09</td><td class="dn">0.84x</td></tr>
+      <tr><td>Demand Gen</td><td><b>$255.62</b></td><td>$230.40</td><td class="dn">0.90x</td></tr>
+      <tr><td>Dynamic search</td><td><b>$50.66</b></td><td>$0.00</td><td class="dn">0.00x</td></tr>
+      <tr><td>The other four campaigns</td><td><b>$1,311.98</b></td><td>$6,828.28</td><td class="ok">5.20x</td></tr>
+      </tbody></table></div>
+    <div class="note warn"><b>47% of the week's combined spend</b> went into three campaigns that returned $968 between them. That is the whole story of the week, and all three are fixable this week at no cost.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 03</span><span class="sn-t">0:55 to 1:40</span></div><p>Here it is in one table. Meta cold acquisition took eight hundred and seventy five dollars and returned seven thirty eight. Demand Gen two fifty six for two thirty. Dynamic search fifty dollars for nothing at all. Together that is eleven hundred and eighty one, forty seven percent of everything we spent across both platforms, returning nine hundred and sixty eight. The other four campaigns took thirteen hundred and twelve and returned sixty eight hundred and twenty eight. None of this needs new money to fix. It needs the budget moving, and I would like to do that tomorrow.</p></div>
+  </div><span class="pgn">03</span></section>
+<section class="slide" id="s4">
+  <div class="inner">
+    <span class="eb">Branded search</span>
+    <h2>It ran out of money, on our own name</h2>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">Share lost to budget</div><div class="t-val">41.9%</div>
+        <div class="t-note">from 26.3% the week before</div></div>
+      <div class="tile"><div class="t-lab">Conversions</div><div class="t-val">8</div>
+        <div class="t-note">from 18</div></div>
+      <div class="tile"><div class="t-lab">Spent on brand terms</div><div class="t-val">$334</div>
+        <div class="t-note">75% of search term cost</div></div>
+    </div>
+    <div class="note"><b>And it was bidding against itself.</b> Seven search terms were served by two or three of our own campaigns at once, $205.13 of the week, 46% of all search term cost. Performance Max took $91.51 of brand term cost while branded search was capped.</div>
+    <p class="sm">Fix is two changes, both free: brand terms as negatives on Performance Max, and the $51 from dynamic search moved across to branded.</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 04</span><span class="sn-t">1:40 to 2:20</span></div><p>Branded search is the cheapest demand we have and it ran out of budget. Forty two percent of the impressions available on our own name, gone, up from twenty six the week before. Conversions halved, eighteen down to eight. And while that was happening, Performance Max was bidding on the same brand queries. Two hundred and five dollars of the week sat on terms where two or three of our own campaigns were competing. Both fixes are free. Brand terms go in as negatives on Performance Max, and the dynamic search budget moves to branded.</p></div>
+  </div><span class="pgn">04</span></section>
+<section class="slide" id="s5">
+  <div class="inner">
+    <span class="eb">Performance Max</span>
+    <h2>Our best campaign has no creative in it</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Asset group</th><th>Count</th><th>What it costs us</th></tr></thead><tbody>
+      <tr><td>Headlines</td><td><b>0</b></td><td>No text formats</td></tr>
+      <tr><td>Long headlines</td><td><b>0</b></td><td>No Discover, no Gmail</td></tr>
+      <tr><td>Descriptions</td><td><b>0</b></td><td>No expanded formats</td></tr>
+      <tr><td>Images, all three ratios</td><td><b>0</b></td><td>No Display, no Discover, no YouTube</td></tr>
+      <tr><td>Audience signal and search themes</td><td><b>None</b></td><td>No seed for the model</td></tr>
+      <tr><td>Ad strength</td><td><b>Poor</b></td><td>Serving limited to feed surfaces</td></tr>
+      </tbody></table></div>
+    <div class="note good"><b>It still returns 9.01x</b> and acquires new customers at $78, 12 of our 20 this month. Share lost to budget is only 4%, so money alone buys very little. Creative is what unlocks it.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 05</span><span class="sn-t">2:20 to 3:05</span></div><p>This is the one I want you to remember. Performance Max is the strongest campaign in the account. Nine times return, twelve of our twenty new customers this month, seventy eight dollars each. And the asset group has nothing in it. No headlines, no descriptions, no images, no audience signal. It is running on the product feed alone. That means it can only show on shopping and search. It cannot touch Display, Discover, Gmail or YouTube, which for an audience that is four fifths over fifty five is exactly where they are. It is also only four percent short on budget, so more money on its own does very little. Creative is the unlock, and that is the brief going to your team tonight.</p></div>
+  </div><span class="pgn">05</span></section>
+<section class="slide" id="s6">
+  <div class="inner">
+    <span class="eb">Demand Gen</span>
+    <h2>Four weeks, $1,207.96, two sales</h2>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">Spent since 22 October</div><div class="t-val">$1,207.96</div>
+        <div class="t-note">442 clicks month to date</div></div>
+      <div class="tile warn"><div class="t-lab">Returned</div><div class="t-val">$230.40</div>
+        <div class="t-note">0.19x since launch</div></div>
+      <div class="tile warn"><div class="t-lab">Cost per new customer</div><div class="t-val">$332</div>
+        <div class="t-note">against $78 on Performance Max</div></div>
+    </div>
+    <div class="note warn"><b>The creative worked, the page did not.</b> Click through rate reached 1.98% and cost per click sat near $1.25, which is respectable for cold video. The traffic arrived. Two new customers at $332 each, against $78 on Performance Max.</div>
+    <p class="lede">My recommendation is to pause it tomorrow and move the $35 a day to Performance Max. The videos are built, approved and hosted, so nothing is lost. It comes back in January against a landing page built for cold traffic.</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 06</span><span class="sn-t">3:05 to 3:45</span></div><p>Demand Gen. I pushed for this one, so I will be straight about it. Twelve hundred dollars since the twenty second of October, two sales. And it is still running, it took a hundred and fifty one dollars this week for nothing. The creative is not the problem. Click through rate is nearly two percent, cost per click a dollar twenty five, that is good for cold video. People clicked. The landing page did not convert them. Four hundred and forty two clicks this month, two conversions. So I would pause it tomorrow and put the thirty five dollars into Performance Max. Nothing is wasted, the videos are built and hosted, and it comes back in January against a page built for cold traffic rather than the standard product page.</p></div>
+  </div><span class="pgn">06</span></section>
+<section class="slide" id="s7">
+  <div class="inner">
+    <span class="eb">Meta</span>
+    <h2>Same money, a third less back</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Campaign</th><th>Spend</th><th>Return</th><th>Share of budget</th><th>CPM</th></tr></thead><tbody>
+      <tr><td>Cold acquisition</td><td>$874.71</td><td class="dn"><b>0.84x</b></td><td>63%</td><td>$61.07</td></tr>
+      <tr><td>Omnipresent prospecting</td><td>$314.81</td><td class="ok"><b>5.78x</b></td><td>23%</td><td>$15.99</td></tr>
+      <tr><td>Website retargeting</td><td>$202.82</td><td class="ok"><b>4.63x</b></td><td>15%</td><td>$10.48</td></tr>
+      </tbody></table></div>
+    <div class="note warn">Cold acquisition takes <b>63% of the Meta budget</b> at a $61.07 CPM, six times what retargeting pays for the same thousand impressions, and returns 0.84x. The current week is worse: $521.65 spent since Sunday, $79.34 back.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 07</span><span class="sn-t">3:45 to 4:25</span></div><p>Meta spent twenty five cents more than the week before and returned a third less. The split explains it. Sixty three percent of the budget went into cold acquisition, at a sixty one dollar CPM, and it returned nought point eight four. Omnipresent and retargeting took the rest and returned five point eight and four point six. And this week so far is worse, not better. Cold acquisition has taken five hundred and twenty one dollars since Sunday and returned seventy nine.</p></div>
+  </div><span class="pgn">07</span></section>
+<section class="slide" id="s8">
+  <div class="inner">
+    <span class="eb">Meta, ad level</span>
+    <h2>One ad is carrying it. Two are draining it.</h2>
+    <div class="tiles">
+      <div class="tile good"><div class="t-lab">Do not trust labels, static</div><div class="t-val">20.2x</div>
+        <div class="t-note">$146 spent, 13 purchases, $8.20 CPM</div></div>
+      <div class="tile"><div class="t-lab">Lugol's static v14</div><div class="t-val">0.68x</div>
+        <div class="t-note">$1,719 spent, 47% of all Meta spend</div></div>
+      <div class="tile"><div class="t-lab">Lugol's static v18</div><div class="t-val">0.39x</div>
+        <div class="t-note">$334 spent, $40.77 CPM</div></div>
+    </div>
+    <p class="lede">Both are static images, so this is not a static against video argument. The winning ad buys attention at <b>$8.20 per thousand</b>. The two losing ads pay forty and sixty.</p>
+    <div class="note good"><b>The move.</b> Turn cold acquisition off, move its $125 a day into omnipresent and retargeting. Meta spends the same per day. On month to date rates that shifts $125 from a 0.71x line to a 6.27x one.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 08</span><span class="sn-t">4:25 to 5:05</span></div><p>At ad level it is very clear. One static, the do not trust labels ad, took a hundred and forty six dollars this month and returned twenty nine hundred. Twenty times. Thirteen purchases, more than any other single ad, at an eight dollar twenty CPM. Meanwhile two cold acquisition statics took two thousand and fifty three between them, fifty seven percent of all our Meta spend, and returned nought point six three, paying forty and sixty dollars a thousand. Both are statics, so this is not about format. It is about message and audience. The winner is starved and the losers are overfed. Turn cold acquisition off, move the hundred and twenty five dollars a day across, and Meta spends exactly the same money.</p></div>
+  </div><span class="pgn">08</span></section>
+<section class="slide" id="s9">
+  <div class="inner">
+    <span class="eb">The store</span>
+    <h2>Shopify counts the orders</h2>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">Store revenue</div><div class="t-val">$30,668</div>
+        <div class="t-note">from $33,160, down 7.5%</div></div>
+      <div class="tile"><div class="t-lab">Conversion rate</div><div class="t-val">3.83%</div>
+        <div class="t-note">from 4.42%, on 5% more sessions</div></div>
+      <div class="tile key"><div class="t-lab">Media as a share of revenue</div><div class="t-val">8.13%</div>
+        <div class="t-note">from 7.35% the week before</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th></th><th>Customers</th><th>Revenue</th><th>Share</th><th>Average order</th></tr></thead><tbody>
+      <tr><td>New</td><td>28</td><td>$3,539.17</td><td>11.5%</td><td>$126.40</td></tr>
+      <tr><td>Returning</td><td>121</td><td>$27,128.75</td><td>88.5%</td><td>$222.37</td></tr>
+      </tbody></table></div>
+    <p class="lede">Four fifths of this business is the existing list, and a returning customer spends <b>1.8 times</b> a first order. That shapes what the Black Friday offer should do.</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 09</span><span class="sn-t">5:05 to 5:40</span></div><p>Now Shopify, because this is the only place both platforms can be judged against one set of orders. Store revenue thirty thousand six hundred, down seven and a half percent. Conversion rate three point eight three against four point four two, on five percent more sessions. And the number I would hold on to, media as a share of store revenue, eight point one three percent against seven point three five. That is the measure neither platform can argue with. Underneath it, twenty eight new customers and a hundred and twenty one returning. Four fifths of this business is the existing list and a returning customer spends a hundred and seventy six percent more than a first timer.</p></div>
+  </div><span class="pgn">09</span></section>
+<section class="slide" id="s10">
+  <div class="inner">
+    <span class="eb">Attribution</span>
+    <h2>One of them is marking its own homework</h2>
+    <div class="cols">
+      <div class="box good"><h4>Google Ads, 3.90x claimed against 3.63x in store</h4>
+        <p>$4,297.56 claimed, about $4,000 credited on last click. A gap of +7.4%, which for a data driven model is narrow. I would take Google at its word on relative performance between its own campaigns.</p></div>
+      <div class="box warn"><h4>Meta, 2.51x claimed against 0.34x in store</h4>
+        <p>$3,499.21 claimed. Facebook and Instagram drove $470 of store revenue on last click, a factor of 7.4. Seven day click plus one day view flatters, last click under credits. The truth sits nearer the store.</p></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Channel, last non-direct click</th><th>Store revenue</th><th>Share</th></tr></thead><tbody>
+      <tr><td>Unattributed</td><td>$10,800</td><td>35.2%</td></tr><tr><td>Direct</td><td>$6,600</td><td>21.5%</td></tr><tr><td>Google Ads, paid</td><td>$4,000</td><td>13.0%</td></tr><tr><td>Google, organic</td><td>$1,900</td><td>6.2%</td></tr><tr><td>Klaviyo, email</td><td>$1,700</td><td>5.5%</td></tr>
+      </tbody></table></div>
+    <div class="note"><b>What I would like agreed tonight.</b> Google reported on its own attribution, because it survives the cross check. Meta reported on store revenue and new customers rather than platform return. And media as a share of store revenue as the number that governs the peak budget.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 10</span><span class="sn-t">5:40 to 6:15</span></div><p>And this is why I wanted the Shopify data. Google claims forty two ninety seven. The store credits it with about four thousand on last click. That is a seven percent gap, which for a data driven model is narrow, so I will take Google at its word. Meta claims thirty four ninety nine. Facebook and Instagram drove four hundred and seventy dollars of store revenue. That is a factor of seven. Now, seven day click plus one day view will always flatter and last click will always under credit upper funnel, so the truth is in between. But it is nearer the store than the platform. So what I would like agreed tonight is how we report. Google on its own numbers. Meta on store revenue and new customers. And media as a share of store revenue as the one that governs the budget. That way neither platform marks its own homework through peak.</p></div>
+  </div><span class="pgn">10</span></section>
+<section class="slide" id="s11">
+  <div class="inner">
+    <span class="eb">New customers</span>
+    <h2>The number I am least happy about</h2>
+    <div class="days">
+      <div class="day"><span class="d-r">$87</span><div class="d-bar" style="height:62px"></div><span class="d-lab">1 to 7 Nov</span><span class="d-cost">12 new</span></div>
+      <div class="day"><span class="d-r">$183</span><div class="d-bar bad" style="height:130px"></div><span class="d-lab">8 to 14 Nov</span><span class="d-cost">6 new</span></div>
+      <div class="day"><span class="d-r">$316</span><div class="d-bar bad" style="height:224px"></div><span class="d-lab">15 to 19 Nov</span><span class="d-cost">2 new</span></div>
+      <div class="day"><span class="d-r">$92</span><div class="d-bar" style="height:66px"></div><span class="d-lab">October</span><span class="d-cost">20 new</span></div>
+    </div>
+    <p class="lede">Cost per new customer on Google. It moves with where the money sits, not with attribution,
+    which is why it is the honest measure. <b>Performance Max acquires at $78. Demand Gen at $332.</b></p>
+    <div class="note">The 15 to 19 November figure covers five days and will improve as conversions mature. The direction will not.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 11</span><span class="sn-t">6:15 to 6:45</span></div><p>This is the one I am least comfortable with. Cost per new customer on Google. Eighty seven dollars in the first week of November, a hundred and eighty three last week, three hundred and sixteen so far this week. October ran at ninety two. The last figure is five days old and will come down as conversions mature, but the direction is real. And it is not a mystery. Performance Max acquires at seventy eight dollars. Demand Gen at three hundred and thirty two. Dynamic search acquires nobody. We are not losing the ability to acquire customers. We are putting the money in the wrong campaigns.</p></div>
+  </div><span class="pgn">11</span></section>
+<section class="slide" id="s12">
+  <div class="inner">
+    <span class="eb">Black Friday</span>
+    <h2>Last year, we did not trade it</h2>
+    <div class="tw"><table>
+      <thead><tr><th>20 Nov to 2 Dec 2025</th><th>Spend</th><th>Revenue</th><th>Return</th><th>Per day</th></tr></thead><tbody>
+      <tr><td>Google Ads</td><td>$1,211.25</td><td>$2,757.86</td><td>2.28x</td><td>$93.17</td></tr>
+      <tr><td>Meta Ads</td><td>$1,958.00</td><td>$4,401.17</td><td>2.25x</td><td>$150.62</td></tr>
+      <tr><td><b>Combined</b></td><td><b>$3,169.25</b></td><td><b>$7,159.03</b></td><td><b>2.26x</b></td><td><b>$243.79</b></td></tr>
+      </tbody></table></div>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">Black Friday, 28 Nov</div><div class="t-val">2.73x</div><div class="t-note">$290 spent, $792 back</div></div>
+      <div class="tile good"><div class="t-lab">Cyber Monday, 1 Dec</div><div class="t-val">7.30x</div><div class="t-note">$279 spent, $2,036 back</div></div>
+      <div class="tile"><div class="t-lab">Thanksgiving, 27 Nov</div><div class="t-val">0.00x</div><div class="t-note">$150 spent, nothing back</div></div>
+    </div>
+    <div class="note warn"><b>And there was no offer.</b> Across all thirteen days the store ran seven discount codes and every one was a standing code or a wholesale rate. No Black Friday code, no Cyber Monday code. The store still took $81,807.25, with 83.8% of it from returning customers. Last year was not a Black Friday that underperformed. It was one that never happened.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 12</span><span class="sn-t">6:45 to 7:25</span></div><p>Now Black Friday, and I pulled last year day by day on both platforms. Three thousand one hundred and sixty nine dollars across thirteen days, returning seven thousand one hundred and fifty nine. Two point two six. Two hundred and forty four a day, flat the whole way through. No ramp into the Friday, no step up for the weekend. We did not trade the event, we just kept the lights on. Black Friday itself returned two point seven three. But look at Cyber Monday. Two hundred and seventy nine dollars, two thousand and thirty six back, seven point three. Four percent less spend than the Friday and two and a half times the revenue, and both platforms peaked on the same day. That is the single most useful thing in the data from last year.</p></div>
+  </div><span class="pgn">12</span></section>
+<section class="slide" id="s13">
+  <div class="inner">
+    <span class="eb">The plan</span>
+    <h2>Reallocate now, step up for eight days</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Line</th><th>Now</th><th>Before peak</th><th>Peak window</th><th>Return</th></tr></thead><tbody>
+      <tr><td>Performance Max</td><td>$50</td><td>$85</td><td><b>$160</b></td><td class="ok">9.01x</td></tr>
+      <tr><td>Branded search</td><td>$55</td><td>$62.50</td><td><b>$100</b></td><td class="ok">6.23x</td></tr>
+      <tr><td>Meta omnipresent</td><td>$45</td><td>$130</td><td><b>$190</b></td><td class="ok">7.53x</td></tr>
+      <tr><td>Meta retargeting</td><td>$29</td><td>$69</td><td><b>$110</b></td><td class="ok">4.36x</td></tr>
+      <tr><td>Demand Gen, dynamic search, Meta cold</td><td>$167.50</td><td>paused</td><td>paused</td><td class="dn">under 1x</td></tr>
+      <tr><td><b>Combined</b></td><td><b>$346.50</b></td><td><b>$346.50</b></td><td><b>$560</b></td><td></td></tr>
+      </tbody></table></div>
+    <div class="note good"><b>Nothing to approve before the window.</b> The three pauses carry $167.50 a day and that funds the whole pre peak reallocation. The only new money is the peak uplift, <b>$1,698 across eight days</b>, and every dollar of it lands in a campaign above four times.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 13</span><span class="sn-t">7:25 to 8:05</span></div><p>So here is what I would do. Two stages. Stage one, tomorrow, costs nothing. Pause the three lines returning under one, that releases a hundred and sixty seven fifty a day, and put it into the four that work. The account spends exactly the same. Stage two is the peak window itself, the twenty fourth of November to Cyber Monday. Five hundred and sixty a day against three hundred and forty six fifty. That is the only new money in this, sixteen hundred and ninety eight dollars across eight days, and every dollar of it goes into a campaign returning above four times. Last year the same eight days ran at two hundred and sixty a day and two point one nine.</p></div>
+  </div><span class="pgn">13</span></section>
+<section class="slide" id="s14">
+  <div class="inner">
+    <span class="eb">The window</span>
+    <h2>Eight days, weighted to the Monday</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Day</th><th>Google</th><th>Meta</th><th>Combined</th><th>Last year</th></tr></thead><tbody>
+      <tr><td>Tue 24, Warm up</td><td>$200</td><td>$230</td><td><b>$430</b></td><td class="sm2">$300</td></tr><tr><td>Wed 25, Warm up</td><td>$200</td><td>$230</td><td><b>$430</b></td><td class="sm2">$374</td></tr><tr><td>Thu 26, Pre launch</td><td>$230</td><td>$260</td><td><b>$490</b></td><td class="sm2">$204</td></tr><tr><td>Fri 27, Thanksgiving</td><td>$260</td><td>$300</td><td><b>$560</b></td><td class="sm2">$150</td></tr><tr><td>Sat 28, Black Friday</td><td>$320</td><td>$360</td><td><b>$680</b></td><td class="sm2">$290</td></tr><tr><td>Sun 29, Weekend</td><td>$300</td><td>$340</td><td><b>$640</b></td><td class="sm2">$189</td></tr><tr><td>Mon 30, Weekend close</td><td>$280</td><td>$320</td><td><b>$600</b></td><td class="sm2">$291</td></tr><tr><td>Tue 1, Cyber Monday</td><td>$290</td><td>$350</td><td><b>$640</b></td><td class="sm2">$279</td></tr>
+      <tr><td><b>Window total</b></td><td><b>$2,080</b></td><td><b>$2,390</b></td><td><b>$4,470</b></td><td><b>$2,077</b></td></tr>
+      </tbody></table></div>
+    <div class="note"><b>One mechanical point that matters more than any bid I can make.</b> If the discount runs on a code rather than automatically at checkout, Google shopping cannot show the reduced price and Performance Max loses most of the benefit. An automatic discount, or a promotion submitted to Merchant Center, puts the saving on the listing itself.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 14</span><span class="sn-t">8:05 to 8:35</span></div><p>Day by day so there is no ambiguity. We warm up from the Tuesday, we stay funded through Thanksgiving because this year there will be an offer to carry, we go hardest on the Friday and the Monday, and Meta is actually higher on Cyber Monday than on Black Friday because that is where it landed last year. Four thousand four hundred and seventy across the window against two thousand and seventy seven last year. And one technical thing, which matters more than any bid I can make. If the discount runs on a code, Google shopping cannot display the reduced price. If it is automatic at checkout, or submitted to Merchant Center as a promotion, the saving shows on the listing. That needs deciding with the offer, not after it.</p></div>
+  </div><span class="pgn">14</span></section>
+<section class="slide" id="s15">
+  <div class="inner">
+    <span class="eb">Creative</span>
+    <h2>What we need from your team by Monday</h2>
+    <div class="cols">
+      <div class="box"><h4>Performance Max, images and text</h4>
+        <p>Landscape, square and portrait, plus headlines and descriptions. This is what opens Display, Discover, Gmail and YouTube, all of which are shut to us today.</p></div>
+      <div class="box"><h4>Meta and the offer, statics first</h4>
+        <p>Our best performing ad is a static at an $8.20 CPM returning 20.19x. The video is costing $40 to $61 per thousand and returning under 1x. Format follows the data.</p></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Who we are actually talking to</th><th>Share of impressions</th><th>What it means for the design</th></tr></thead><tbody>
+      <tr><td>Aged 65 and over</td><td><b>52.84%</b></td><td>Minimum 28px headline on a 1200px asset</td></tr>
+      <tr><td>Aged 55 to 64</td><td><b>25.27%</b></td><td>No light grey on white, no text over busy photography</td></tr>
+      <tr><td>Female</td><td><b>73.68%</b></td><td>Real people in the right age bracket, not stock thirty year olds</td></tr>
+      <tr><td>On mobile</td><td><b>77% of clicks</b></td><td>Price and offer legible at arm's length on a phone</td></tr>
+      </tbody></table></div>
+    <div class="note"><b>This is a constraint, not a style note.</b> Four fifths of the people who see these ads are over 55 and three quarters are women. Large type, strong contrast, no small print on the image. Legal and dosage copy belongs on the page.</div>
+    <p class="sm">Full specification with sizes, counts and copy direction has gone over so the team has Friday and the weekend.</p>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 15</span><span class="sn-t">8:35 to 9:05</span></div><p>The creative. Two jobs. Performance Max needs images in three ratios plus headlines and descriptions, and that is what opens up Display, Discover, Gmail and YouTube. And we need the offer creative for Meta, statics first, because our best performing ad is a static at an eight dollar CPM while the video is costing us sixty. One thing worth saying about who we are talking to. Seventy eight percent of our impressions are aged fifty five or over, fifty three percent are over sixty five, and three quarters are women. So large type, strong contrast, no small print. That is a design constraint, not a preference. Full spec goes over tonight so the team has Friday and the weekend.</p></div>
+  </div><span class="pgn">15</span></section>
+<section class="slide" id="s16">
+  <div class="inner">
+    <span class="eb">The ask</span>
+    <h2>Four things, three of them this week</h2>
+    <div class="asks">
+      <div class="ask"><span class="ask-n">01</span><div><div class="ask-t">Confirm the Black Friday offer</div>
+        <div class="ask-w">Terri, by Sunday</div>
+        <p>Discount level, site wide or selected lines, dates, and whether it is a code or automatic at checkout. Everything else waits on this one.</p></div></div>
+      <div class="ask"><span class="ask-n">02</span><div><div class="ask-t">Creative delivered</div>
+        <div class="ask-w">Your team, Monday 23 November</div>
+        <p>Performance Max assets and the offer statics. Brief goes over tonight.</p></div></div>
+      <div class="ask"><span class="ask-n">03</span><div><div class="ask-t">Five products into the feed</div>
+        <div class="ask-w">Your team, by Sunday</div>
+        <p>Three Cellular Nutrition Programs at $481 to $555 and two Gut Bootcamp Bundles at $264. Google cannot show any of them today, and they are exactly what a discount event sells.</p></div></div>
+      <div class="ask"><span class="ask-n">04</span><div><div class="ask-t">Approve the peak uplift</div>
+        <div class="ask-w">Terri and John, by Monday</div>
+        <p>$1,698 across the eight day window. The reallocation before it needs no approval and I would make it tomorrow.</p></div></div>
+    </div>
+    <div class="note good">Next review Thursday 26 November, the day before Black Friday. Short form, plus a daily line through the window itself.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 16</span><span class="sn-t">9:05 to 9:35</span></div><p>Four asks. One, the offer confirmed by Sunday. That is the one that unblocks everything else, so if you take one thing from tonight make it that. Two, creative delivered Monday, brief tonight. Three, five products into the feed, the three Cellular Nutrition Programs and the two Gut Bootcamp bundles. Google cannot show any of them right now and they are precisely what sells on a discount. Four, approve the uplift for the eight day window, sixteen hundred and ninety eight dollars. The reallocation before that needs nothing from you and I would make it tomorrow. Next review is the Thursday, day before Black Friday, and I will send a daily line through the window. Happy to take questions.</p></div>
+  </div><span class="pgn">16</span></section>
+<script>
+(function(){
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots=Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(!en.isIntersecting) return;
+        var i=slides.indexOf(en.target);
+        dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i?'true':'false'); }); });
+    },{threshold:0.5});
+    slides.forEach(function(s){ io.observe(s); });
+  }
+  function current(){ var b=0,bd=Infinity;
+    slides.forEach(function(s,i){ var d=Math.abs(s.getBoundingClientRect().top); if(d<bd){bd=d;b=i;} });
+    return b; }
+  document.addEventListener('keydown',function(ev){
+    if(ev.target&&/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    var i=current(), go=null;
+    if(ev.key==='ArrowDown'||ev.key==='PageDown'||ev.key===' ') go=i+1;
+    if(ev.key==='ArrowUp'||ev.key==='PageUp') go=i-1;
+    if(ev.key==='Home') go=0;
+    if(ev.key==='End') go=slides.length-1;
+    if(go===null) return;
+    go=Math.max(0,Math.min(slides.length-1,go)); ev.preventDefault();
+    slides[go].scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  var clock=document.getElementById('clock'), t0=null, tick=null;
+  function paint(){ var s=t0?Math.floor((Date.now()-t0)/1000):0;
+    clock.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+    clock.classList.toggle('over', s>450); }
+  clock.addEventListener('click',function(){
+    if(tick){ clearInterval(tick); tick=null; t0=null; paint(); return; }
+    t0=Date.now(); paint(); tick=setInterval(paint,250); });
+})();
+</script>
