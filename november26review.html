@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tennant November Deck</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@300;400;500;600&display=swap">
+<style>
+/* Layout: full-height scroll deck, fixed tick rail, rehearsal clock.
+   Committed dark theme matching the Tennant reporting system. */
+:root{
+  --ink:#0a0f14; --panel:#141f33; --panel-2:#101829; --line:#26385a;
+  --paper:#e9e6dd; --mute:#8e9bad; --gold:#c9a84c; --sage:#8cc0a0; --coral:#dd8a72;
+  --display:'DM Sans','Helvetica Neue',Arial,sans-serif;
+  --body:'Inter','Helvetica Neue',Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth; background:var(--ink); scroll-padding-top:0}
+body{margin:0; background:var(--ink); color:var(--paper); font-family:var(--body);
+     font-weight:300; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.slide{min-height:100svh; display:flex; flex-direction:column; justify-content:center;
+       position:relative; padding-block:84px 68px;
+       padding-left:max(16px,env(safe-area-inset-left,0px));
+       padding-right:max(16px,env(safe-area-inset-right,0px));
+       border-bottom:1px solid var(--line)}
+.inner{width:100%; max-width:1080px; margin:0 auto}
+
+.eb{display:block; font-family:var(--display); font-size:11px; font-weight:700;
+    letter-spacing:.22em; text-transform:uppercase; color:var(--gold); margin-bottom:14px}
+h1{font-family:var(--display); font-weight:700; letter-spacing:-.035em; line-height:1.16;
+   font-size:clamp(38px,6.8vw,80px); margin:0; text-wrap:balance; padding-bottom:4px}
+h2{font-family:var(--display); font-weight:700; letter-spacing:-.02em; line-height:1.22;
+   font-size:clamp(25px,3.7vw,42px); margin:0 0 20px; text-wrap:balance; padding-bottom:2px}
+h3{font-family:var(--display); font-weight:700; font-size:clamp(15px,1.7vw,19px);
+   margin:28px 0 12px; letter-spacing:-.01em; line-height:1.3}
+p{font-size:clamp(14px,1.5vw,16px); line-height:1.62; color:#cfd6e0; margin:0 0 14px; max-width:68ch}
+.lede{font-size:clamp(15px,1.75vw,18.5px); line-height:1.58; color:#dfe4ec; max-width:62ch}
+b,strong{font-weight:600; color:var(--paper)}
+.sm{font-size:13px; line-height:1.55; color:var(--mute); max-width:72ch}
+
+.cover{justify-content:space-between; padding-block:90px 76px}
+.cv-brand{font-family:var(--display); font-size:12px; font-weight:700;
+          letter-spacing:.3em; text-transform:uppercase; color:var(--gold)}
+.cv-rule{display:block; width:72px; height:2px; background:var(--gold); margin-top:20px}
+.cv-dates{color:var(--mute); font-size:clamp(14px,1.6vw,17px); margin-top:26px; line-height:1.6}
+.cv-foot{color:var(--mute); font-size:13.5px; line-height:1.7}
+.cv-foot b{display:block; font-family:var(--display); font-weight:500; font-size:15px; color:var(--paper)}
+
+.tiles{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:4px 0 8px}
+.tile{background:var(--panel); padding:20px 22px; min-width:0; border-top:2px solid transparent}
+.tile.good{border-top-color:var(--sage)} .tile.warn{border-top-color:var(--coral)}
+.tile.key{border-top-color:var(--gold)}
+.t-lab{font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute); margin-bottom:11px}
+.t-val{font-family:var(--display); font-weight:700; font-size:clamp(26px,4.1vw,42px);
+       letter-spacing:-.03em; line-height:1.14; font-variant-numeric:tabular-nums}
+.t-note{font-size:12.5px; color:var(--mute); margin-top:10px; line-height:1.45}
+.t-note.g{color:var(--sage)} .t-note.r{color:var(--coral)}
+
+.tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:6px 0 4px}
+table{width:100%; border-collapse:collapse; font-size:clamp(12.5px,1.35vw,14.5px); min-width:500px}
+th{font-family:var(--display); font-size:10px; font-weight:700; letter-spacing:.12em;
+   text-transform:uppercase; color:var(--mute); text-align:right; padding:0 0 10px 14px;
+   border-bottom:1px solid var(--line); white-space:nowrap; line-height:1.4}
+th:first-child,td:first-child{text-align:left; padding-left:0}
+td{text-align:right; padding:11px 0 11px 14px; border-bottom:1px solid #1a2740;
+   color:#cfd6e0; font-variant-numeric:tabular-nums; white-space:nowrap; line-height:1.45}
+tr:last-child td{border-bottom:none}
+tr.tot td{border-top:1px solid var(--line); border-bottom:none; color:var(--paper); font-weight:500}
+.up{color:var(--sage)} .dn{color:var(--coral)} .ok{color:var(--sage); font-weight:600}
+.sm2{color:var(--mute)}
+
+.days{display:grid; grid-template-columns:repeat(7,1fr); gap:8px; align-items:end;
+      background:var(--panel); padding:26px 22px 18px; margin:4px 0; overflow-x:auto}
+.day{display:flex; flex-direction:column; align-items:center; gap:8px; min-width:0}
+.d-r{font-family:var(--display); font-weight:700; font-size:clamp(11px,1.3vw,14px); font-variant-numeric:tabular-nums}
+.d-bar{width:100%; background:var(--gold); min-height:3px}
+.d-bar.lo{background:#4d5f7f} .d-bar.bad{background:var(--coral)} .d-bar.g{background:var(--sage)}
+.d-lab{font-size:11px; color:var(--mute); white-space:nowrap}
+.d-cost{font-size:10px; color:#8e9bad; font-variant-numeric:tabular-nums}
+
+.note{background:var(--panel); border-left:3px solid var(--gold); padding:17px 20px;
+      font-size:clamp(13px,1.42vw,14.5px); line-height:1.6; color:#dfe4ec; margin-top:18px}
+.note.warn{border-left-color:var(--coral)} .note.good{border-left-color:var(--sage)}
+.cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(225px,1fr)); gap:14px; margin-top:18px}
+.box{background:var(--panel); padding:18px 20px; min-width:0}
+.box h4{font-family:var(--display); font-size:14.5px; font-weight:700; margin:0 0 7px; line-height:1.32}
+.box p{font-size:13px; margin:0; color:#bcc5d3}
+.box.good{border-top:2px solid var(--sage)} .box.warn{border-top:2px solid var(--coral)}
+.box.key{border-top:2px solid var(--gold)}
+
+.split{display:flex; flex-direction:column; gap:14px; background:var(--panel); padding:22px 24px; margin:6px 0}
+.sp{display:grid; grid-template-columns:minmax(130px,215px) 1fr 96px; align-items:center; gap:16px}
+.sp-l{font-size:13.5px; color:#cfd6e0; min-width:0}
+.sp-t{height:20px; background:#0c1526}
+.sp-f{height:100%; background:var(--gold)}
+.sp-f.bad{background:var(--coral)} .sp-f.g{background:var(--sage)}
+.sp-v{text-align:right; font-family:var(--display); font-weight:700; font-size:14px; font-variant-numeric:tabular-nums}
+
+.asks{display:flex; flex-direction:column; margin-top:8px}
+.ask{display:grid; grid-template-columns:38px 1fr; gap:0 18px; padding:15px 0; border-bottom:1px solid #1a2740}
+.ask:last-child{border-bottom:none}
+.ask-n{font-family:var(--display); font-weight:700; font-size:14px; color:var(--gold); padding-top:2px}
+.ask-t{font-family:var(--display); font-weight:700; font-size:16px; margin-bottom:3px; line-height:1.3}
+.ask-w{font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mute); margin-bottom:6px}
+.ask p{font-size:13.5px; margin:0}
+
+.sn{display:none; margin-top:24px; border-top:1px solid var(--line); padding-top:18px}
+body.notes .sn{display:block}
+.sn-h{display:flex; align-items:baseline; gap:12px; margin-bottom:10px; flex-wrap:wrap}
+.sn-k{font-family:var(--display); font-size:10px; font-weight:700; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--gold)}
+.sn-t{font-size:11px; color:var(--mute); font-variant-numeric:tabular-nums}
+.sn p{font-size:clamp(13.5px,1.45vw,15px); line-height:1.68; color:#d6dce6; max-width:74ch; margin:0}
+
+.rail{position:fixed; left:max(10px,env(safe-area-inset-left,0px)); top:50%;
+      transform:translateY(-50%); display:flex; flex-direction:column; gap:8px; z-index:20}
+.rail a{display:block; width:7px; height:7px; border-radius:50%; background:#2b3b58;
+        transition:background .2s, transform .2s}
+.rail a:hover,.rail a:focus-visible{background:var(--mute); transform:scale(1.35)}
+.rail a[aria-current="true"]{background:var(--gold); transform:scale(1.4)}
+@media (max-width:760px){.rail{display:none}}
+
+.bar{position:fixed; z-index:30; display:flex; gap:8px; align-items:center;
+     top:env(safe-area-inset-top,0px); right:0;
+     padding-top:12px; padding-right:max(12px,env(safe-area-inset-right,0px))}
+.btn{font-family:var(--display); font-size:11px; font-weight:700; letter-spacing:.1em;
+     text-transform:uppercase; color:var(--mute); background:var(--panel-2);
+     border:1px solid var(--line); padding:9px 13px; cursor:pointer; border-radius:2px}
+.btn:hover{color:var(--paper); border-color:var(--mute)}
+.btn[aria-pressed="true"]{color:var(--ink); background:var(--gold); border-color:var(--gold)}
+.clock{font-family:var(--display); font-weight:700; font-size:13px; color:var(--paper);
+       background:var(--panel-2); border:1px solid var(--line); padding:8px 12px;
+       font-variant-numeric:tabular-nums; border-radius:2px; min-width:66px; text-align:center; cursor:pointer}
+.clock.over{color:var(--coral); border-color:var(--coral)}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px}
+.pgn{position:absolute; bottom:26px; right:max(16px,env(safe-area-inset-right,0px));
+     font-family:var(--display); font-size:11px; font-weight:500; color:#8290a6;
+     font-variant-numeric:tabular-nums}
+body::before{content:""; position:fixed; inset:0 0 auto; height:env(safe-area-inset-top,0px);
+             background:var(--ink); z-index:29}
+.cols+.tw,.tiles+.tw,p+.tw,.lede+.tw{margin-top:20px}
+.tw+.cols,.tw+.tiles{margin-top:20px}
+.tw+p,.tw+.lede{margin-top:16px}
+.cols+.cols,.tiles+.cols{margin-top:14px}
+.days+p,.days+.lede{margin-top:18px}
+@media (max-width:620px){.tw table{font-size:12.5px;min-width:540px}.tiles{grid-template-columns:1fr}}
+</style>
+</head><body>
+<nav class="rail" aria-label="Slides"><a href="#s1" title="Open"></a><a href="#s2" title="The month"></a><a href="#s3" title="Google"></a><a href="#s4" title="Meta"></a><a href="#s5" title="The store"></a><a href="#s6" title="Year on year"></a><a href="#s7" title="What the store can see"></a><a href="#s8" title="Black Friday week"></a><a href="#s9" title="This week"></a><a href="#s10" title="Acquisition"></a><a href="#s11" title="Google assets"></a><a href="#s12" title="Iodine CAC"></a><a href="#s13" title="Retargeting"></a><a href="#s14" title="Restore"></a><a href="#s15" title="What I would change"></a><a href="#s16" title="What I need"></a><a href="#s17" title="Thursday"></a></nav>
+<div class="bar"><button class="btn" id="nt" aria-pressed="false" title="Toggle presenter notes">Notes</button><button class="clock" id="clock" title="Rehearsal clock">0:00</button></div>
+
+<section class="slide cover" id="s1">
+  <div class="inner"><span class="cv-brand">Tennant Products</span><span class="cv-rule"></span></div>
+  <div class="inner">
+    <h1>A strong month<br>on the platforms.<br>A harder one<br>in the store.</h1>
+    <p class="cv-dates">November performance review &nbsp;&middot;&nbsp; 1 to 30 November 2026<br>
+    Google Ads, Meta Ads and Shopify, with the four priorities for Thursday</p>
+  </div>
+  <div class="inner cv-foot"><span>Terri Tennant and John Tennant</span><span>Thursday 10 December 2026</span></div>
+  <span class="pgn">01</span>
+</section>
+
+<section class="slide" id="s2">
+  <div class="inner">
+    <span class="eb">The month</span>
+    <h2>Three numbers, and they do not agree with each other</h2>
+    <div class="tiles">
+      <div class="tile good"><div class="t-lab">Platform return, both channels</div><div class="t-val">5.66x</div>
+        <div class="t-note g">from 2.58x last November</div></div>
+      <div class="tile warn"><div class="t-lab">Store revenue</div><div class="t-val">$177,473</div>
+        <div class="t-note r">down 14.2% on last November</div></div>
+      <div class="tile key"><div class="t-lab">What the store credits paid with</div><div class="t-val">1.79x</div>
+        <div class="t-note">$18,877 on $10,528 of media</div></div>
+    </div>
+    <p class="lede">Both platforms report their best November on record. The store took <b>14.2% less money</b> than it did
+    last November. Both of those are true, which means the platform numbers are describing something other than
+    incremental revenue. Most of this deck is about which parts we can actually trust.</p>
+    <div class="note"><b>Media spend was $10,527.61, or 5.93% of gross sales.</b> That is the number that governs
+    whether the budget is sane, and at under 6% it comfortably is. The question is not whether we are spending
+    too much. It is whether the right $10,500 is going to the right four lines.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 02</span><span class="sn-t">0:15 to 1:00</span></div><p>Three numbers to open with, and the useful thing is that they contradict each other. On the platforms this was the best November we have had. Five point six six times across Google and Meta, against two point five eight last year. Meanwhile the store took a hundred and seventy seven thousand, which is fourteen percent less than last November. And when I take Shopify's own attribution and ask what it credits paid media with, I get one point seven nine. Those three facts cannot all describe the same thing. So rather than read you the platform numbers and call it a good month, I have spent the time working out which parts of this are real. That is what the next fifteen minutes are. One number I would hold on to, media was five point nine three percent of gross sales. That is a healthy ratio. The problem is not the size of the budget.</p></div>
+  </div><span class="pgn">02</span></section>
+
+<section class="slide" id="s3">
+  <div class="inner">
+    <span class="eb">Google Ads</span>
+    <h2>Two campaigns carry it, two do not</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Campaign</th><th>Spend</th><th>Reported value</th><th>Return</th><th>Conv.</th><th>New cust.</th></tr></thead><tbody>
+      <tr><td>Performance Max</td><td>$1,519.56</td><td>$16,644.35</td><td class="ok">10.95x</td><td>99.00</td><td>21.96</td></tr>
+      <tr><td>Branded search</td><td>$1,672.10</td><td>$13,813.63</td><td class="ok">8.26x</td><td>67.00</td><td>12.00</td></tr>
+      <tr><td>Dynamic search</td><td>$234.52</td><td>$328.20</td><td>1.40x</td><td>2.00</td><td>1.00</td></tr>
+      <tr><td>Demand Gen</td><td>$1,064.92</td><td>$230.40</td><td class="dn">0.22x</td><td>2.00</td><td>2.00</td></tr>
+      <tr class="tot"><td><b>Total</b></td><td><b>$4,491.10</b></td><td><b>$31,016.58</b></td><td><b>6.91x</b></td><td><b>170.00</b></td><td><b>36.96</b></td></tr>
+      </tbody></table></div>
+    <div class="cols">
+      <div class="box good"><h4>Performance Max got better at the same money</h4>
+        <p>Cost flat on October, impressions down 11%, but conversions up 41.5% and conversion rate from 8.47% to 10.82%. It still loses <b>87.06% of impression share to rank</b> and only 2.76% to budget, so more money buys almost nothing. Assets are the unlock.</p></div>
+      <div class="box warn"><h4>Branded spent 19.7% more and bought 5.8% fewer conversions</h4>
+        <p>Cost per click went from $3.43 to $4.25, up 24%. The whole increase went into price, not volume. It is still turning away <b>29.55% of its own brand auctions on budget</b>, and it has ads disapproved.</p></div>
+    </div>
+    <div class="note warn"><b>Demand Gen is finished.</b> Since launch on 22 October it has taken $1,450.43 and returned $390.28, a 0.27x. From 22 November to 3 December it spent a further $378.28 and produced <b>zero conversions</b>. Shopify saw 558 sessions from it in November and one order worth $117.60.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 03</span><span class="sn-t">1:00 to 1:50</span></div><p>Google first. Performance Max and branded search do the work, dynamic search is small, and Demand Gen is finished. Two things worth noticing. Performance Max got genuinely better at exactly the same money, conversions up forty one percent on eleven percent fewer impressions, and it is still losing eighty seven percent of its impression share to ad rank rather than budget. That means throwing money at it does nothing. The asset gap is what is holding it down and that is your first priority for Thursday. Branded went the other way. We spent nearly twenty percent more and got fewer conversions, because cost per click went from three forty three to four twenty five. The extra money bought price, not volume, and I want to understand why before I add another dollar. And Demand Gen, which I pushed for, is done. Fourteen hundred and fifty dollars since October the twenty second, three hundred and ninety back. Zero conversions in the last twelve days. Shopify saw five hundred and fifty eight sessions and one order. I would switch it off this week.</p></div>
+  </div><span class="pgn">03</span></section>
+
+<section class="slide" id="s4">
+  <div class="inner">
+    <span class="eb">Meta Ads</span>
+    <h2>Nearly two thirds of the budget sits in one losing campaign</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Campaign</th><th>Spend</th><th>Share</th><th>Reported value</th><th>Return</th><th>Cost per purchase</th><th>CPM</th></tr></thead><tbody>
+      <tr><td>Lugol's Iodine, cold</td><td><b>$3,779.12</b></td><td>62.6%</td><td>$3,054.43</td><td class="dn">0.81x</td><td class="dn">$111.15</td><td>$61.78</td></tr>
+      <tr><td>Omnipresent engagement</td><td>$1,377.62</td><td>22.8%</td><td>$17,861.76</td><td class="ok">12.97x</td><td>$19.13</td><td>$18.14</td></tr>
+      <tr><td>Website retargeting</td><td>$879.77</td><td>14.6%</td><td>$7,644.76</td><td class="ok">8.69x</td><td>$31.42</td><td>$11.54</td></tr>
+      <tr class="tot"><td><b>Total</b></td><td><b>$6,036.51</b></td><td><b>100%</b></td><td><b>$28,560.95</b></td><td><b>4.73x</b></td><td><b>$45.05</b></td><td><b>$39.63</b></td></tr>
+      </tbody></table></div>
+    <p class="lede">The iodine campaign is effectively <b>one ad</b>. Version 14 took $2,989.74 of the $3,779.12, which is
+    79% of the campaign and <b>half of everything we spent on Meta in November</b>, and returned 0.71x at a $67.83 CPM.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Ad</th><th>Spend</th><th>Return</th><th>Cost per purchase</th><th>CPM</th></tr></thead><tbody>
+      <tr><td>Don't Trust Labels, static</td><td>$251.68</td><td class="ok">17.03x</td><td class="ok">$13.25</td><td class="ok">$9.34</td></tr>
+      <tr><td>Dr Billy Ledbetter testimonial</td><td>$615.65</td><td class="ok">15.67x</td><td>$19.24</td><td>$23.48</td></tr>
+      <tr><td>Energy, retargeting static</td><td>$592.05</td><td class="ok">9.63x</td><td>$32.89</td><td>$11.01</td></tr>
+      <tr><td>Iodine v14</td><td><b>$2,989.74</b></td><td class="dn">0.71x</td><td class="dn">$114.99</td><td class="dn">$67.83</td></tr>
+      <tr><td>Iodine v18</td><td>$429.95</td><td class="dn">0.62x</td><td class="dn">$143.32</td><td class="dn">$42.41</td></tr>
+      </tbody></table></div>
+    <div class="note warn">Same account, same pixel, same month. One static buys a thousand impressions for <b>$9.34</b>
+    and the iodine ad pays <b>$67.83</b>, seven times more. That gap is creative and audience, not the platform.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 04</span><span class="sn-t">1:50 to 2:40</span></div><p>Meta. Sixty three percent of the budget went into the iodine cold campaign and it returned nought point eight one. And when you go down to ad level it is not really a campaign, it is one ad. Version fourteen took nearly three thousand dollars, which is half of everything we spent on Meta in November, and returned nought point seven one. Now look at the bottom table, because this is the part that matters. Our best static buys a thousand impressions for nine dollars thirty four. The iodine ad pays sixty seven eighty three. Seven times more, same account, same pixel, same month. Meta charges you more when people do not engage, so that CPM is the audience telling us the ad is wrong. This is not a Meta problem and it is not a budget problem. It is one piece of creative pointed at the wrong people.</p></div>
+  </div><span class="pgn">04</span></section>
+
+<section class="slide" id="s5">
+  <div class="inner">
+    <span class="eb">The store</span>
+    <h2>Fewer sessions, better conversion, flat orders</h2>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">Gross sales</div><div class="t-val">$177,473</div>
+        <div class="t-note g">from $170,941 in October, up 3.8%</div></div>
+      <div class="tile good"><div class="t-lab">Conversion rate</div><div class="t-val">5.64%</div>
+        <div class="t-note g">from 4.91%, on 13.2% fewer sessions</div></div>
+      <div class="tile"><div class="t-lab">Average order value</div><div class="t-val">$234.44</div>
+        <div class="t-note">from $224.33, on 757 orders</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>November</th><th>Customers</th><th>Orders</th><th>Sales</th><th>Share</th><th>Average order</th></tr></thead><tbody>
+      <tr><td>New</td><td>135</td><td>135</td><td>$22,202.81</td><td>13.3%</td><td>$164.47</td></tr>
+      <tr><td>Returning</td><td>615</td><td>622</td><td>$144,426.70</td><td>86.7%</td><td>$232.20</td></tr>
+      </tbody></table></div>
+    <p class="lede">Traffic fell 13.2% and the store still grew on October, because conversion went from 4.91% to 5.64%
+    and the average order rose $10. The engine is the list: <b>615 returning customers against 135 new</b>,
+    and a returning customer spends 41% more than a first-time one.</p>
+    <div class="note"><b>Restore is the business.</b> Across the three Restore lines it did <b>$87,893.56 of net product
+    sales in November, 54.3% of everything sold</b>, on 424 units. Digestive Enzyme was $21,447.78 and the whole iodine
+    range $18,153.03. That matters for the fourth item on Thursday's list.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 05</span><span class="sn-t">2:40 to 3:25</span></div><p>Now the store, because this is where both platforms get judged. Gross sales a hundred and seventy seven thousand, up three point eight percent on October. But look at how. Sessions were down thirteen percent and we still grew, because conversion went from four point nine one to five point six four and the average order went up ten dollars. So the site got better at selling to fewer people. Underneath that, six hundred and fifteen returning customers and a hundred and thirty five new, and returning customers spend forty one percent more. Eighty seven percent of revenue is the existing list. And the last line is the one I would hold on to for the Restore conversation. Restore is fifty four percent of everything the store sold in November. Eighty eight thousand dollars. Restore is not a product we need to launch, it is already the business.</p></div>
+  </div><span class="pgn">05</span></section>
+
+<section class="slide" id="s6">
+  <div class="inner">
+    <span class="eb">Year on year</span>
+    <h2>Paid tripled. The store shrank.</h2>
+    <div class="tw"><table>
+      <thead><tr><th>November</th><th>2025</th><th>2026</th><th>Change</th></tr></thead><tbody>
+      <tr><td>Google Ads spend</td><td>$2,518.94</td><td>$4,491.10</td><td class="sm2">+78.3%</td></tr>
+      <tr><td>Meta Ads spend</td><td>$4,501.37</td><td>$6,036.51</td><td class="sm2">+34.1%</td></tr>
+      <tr><td>Combined media</td><td>$7,020.31</td><td><b>$10,527.61</b></td><td class="sm2">+50.0%</td></tr>
+      <tr><td>Reported by the platforms</td><td>$18,110.25</td><td><b>$59,577.53</b></td><td class="up">+229.0%</td></tr>
+      <tr><td>Platform return</td><td>2.58x</td><td><b>5.66x</b></td><td class="up">+119.6%</td></tr>
+      <tr class="tot"><td><b>Store gross sales</b></td><td><b>$206,906.57</b></td><td><b>$177,617.25</b></td><td class="dn"><b>-14.2%</b></td></tr>
+      </tbody></table></div>
+    <div class="cols">
+      <div class="box good"><h4>What genuinely improved</h4>
+        <p>Meta cost per purchase halved, $95.77 to $45.05, on 185% more purchases. Google conversions went from 37.62 to 170. The media is being bought far better than it was a year ago.</p></div>
+      <div class="box warn"><h4>What that cannot explain</h4>
+        <p>If paid really added $41,467 of incremental revenue year on year, the store would be up, not down $29,289. Something that was selling last November has stopped, and paid has been filling the hole rather than growing on top of it.</p></div>
+    </div>
+    <div class="note warn"><b>This is the question I cannot answer from the files I have.</b> I need last November's Shopify
+    sessions by channel to see whether the $29,289 went missing from traffic or from conversion, and whether it left
+    a channel we are not currently buying.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 06</span><span class="sn-t">3:25 to 4:05</span></div><p>Year on year, and this is the slide I would most like your reaction to. We spent fifty percent more on media than last November and the platforms report three and a quarter times the revenue. Some of that improvement is completely real. Meta's cost per purchase halved, from ninety five seventy seven to forty five oh five, on nearly three times the purchases. Google went from thirty seven conversions to a hundred and seventy. We are buying media much better than we were. But the store is down fourteen percent, twenty nine thousand dollars. If paid had genuinely added forty one thousand of new revenue, the store would be up. So something that was selling last November has stopped, and paid has been filling that hole rather than building on top of it. I cannot tell you what from the exports I have. I need last November's sessions by channel out of Shopify, and then I can tell you whether we lost traffic or lost conversion, and from where.</p></div>
+  </div><span class="pgn">06</span></section>
+
+<section class="slide" id="s7">
+  <div class="inner">
+    <span class="eb">Attribution</span>
+    <h2>How much of each claim the store can actually see</h2>
+    <div class="split">
+      <div class="sp"><span class="sp-l">Branded search</span><span class="sp-t"><span class="sp-f g" style="width:100%"></span></span><span class="sp-v">106%</span></div>
+      <div class="sp"><span class="sp-l">Meta, iodine cold</span><span class="sp-t"><span class="sp-f" style="width:72.3%"></span></span><span class="sp-v">72%</span></div>
+      <div class="sp"><span class="sp-l">Demand Gen</span><span class="sp-t"><span class="sp-f" style="width:51.0%"></span></span><span class="sp-v">51%</span></div>
+      <div class="sp"><span class="sp-l">Dynamic search</span><span class="sp-t"><span class="sp-f" style="width:39.4%"></span></span><span class="sp-v">39%</span></div>
+      <div class="sp"><span class="sp-l">Performance Max</span><span class="sp-t"><span class="sp-f bad" style="width:7.7%"></span></span><span class="sp-v">8%</span></div>
+      <div class="sp"><span class="sp-l">Meta, omnipresent</span><span class="sp-t"><span class="sp-f bad" style="width:3.0%"></span></span><span class="sp-v">3%</span></div>
+      <div class="sp"><span class="sp-l">Meta, retargeting</span><span class="sp-t"><span class="sp-f bad" style="width:0.6%"></span></span><span class="sp-v">0%</span></div>
+    </div>
+    <p class="lede">Two of those low bars are a <b>tracking fault</b> and three are a <b>performance verdict</b>,
+    and the difference is whether Shopify recorded the visit at all.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Campaign</th><th>Ad clicks</th><th>Sessions in Shopify</th><th>Tagging</th><th>Orders in Shopify</th></tr></thead><tbody>
+      <tr><td>Performance Max</td><td>671</td><td>48</td><td class="dn">7%, broken</td><td class="sm2">unknowable</td></tr>
+      <tr><td>Branded search</td><td>393</td><td>356</td><td class="ok">91%, good</td><td>61</td></tr>
+      <tr><td>Demand Gen</td><td>591</td><td>558</td><td class="ok">94%, good</td><td class="dn">1</td></tr>
+      <tr><td>Meta, iodine cold</td><td>944</td><td>1,010</td><td class="ok">good</td><td>27</td></tr>
+      <tr><td>Meta, omnipresent</td><td>848</td><td>595</td><td class="ok">70%, good</td><td class="dn">3</td></tr>
+      <tr><td>Meta, retargeting</td><td>461</td><td>294</td><td class="ok">64%, good</td><td class="dn">0</td></tr>
+      </tbody></table></div>
+    <div class="note warn"><b>Read that bottom row twice.</b> Meta's retargeting campaign is tagged correctly, it sent
+    294 visits to the store in November, and <b>not one of them bought anything</b>. Meta reports $7,644.76 and 28
+    purchases from it. Retargeting always gets undercredited on last click because people come back by typing the
+    address, so the truth is above zero. It is nowhere near $7,644.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 07</span><span class="sn-t">4:05 to 5:00</span></div><p>This is the most important slide in the deck, so I will go slowly. Each bar is one campaign, and it shows how much of the revenue that campaign claims Shopify can actually see against it. Branded search is a hundred and six percent, so Google and the store agree almost exactly. Then it falls off a cliff. Performance Max, eight percent. Omnipresent, three percent. Retargeting, zero. Now the critical question is whether those are broken tracking or bad campaigns, and the table underneath answers it. Performance Max sent six hundred and seventy one clicks and Shopify only logged forty eight sessions. That is a tagging fault, the campaign parameter is not resolving, so we genuinely do not know how Performance Max is doing and that goes on Thursday's list. But Meta is tagged correctly. Omnipresent sent five hundred and ninety five visits and produced three orders. Retargeting sent two hundred and ninety four visits and produced none. Those are not tracking faults, those are the campaigns. I will be fair about it, retargeting always loses credit on last click because people come back by typing the address in, so the real answer is above zero. But it is nowhere near seven and a half thousand dollars.</p></div>
+  </div><span class="pgn">07</span></section>
+
+<section class="slide" id="s8">
+  <div class="inner">
+    <span class="eb">22 to 28 November</span>
+    <h2>The Black Friday we did not run was the best week of the year</h2>
+    <div class="days">
+      <div class="day"><span class="d-r">$4.7k</span><div class="d-bar lo" style="height:94px"></div><span class="d-lab">Sun 22</span><span class="d-cost">prior $3.6k</span></div>
+      <div class="day"><span class="d-r">$8.1k</span><div class="d-bar" style="height:162px"></div><span class="d-lab">Mon 23</span><span class="d-cost">prior $5.8k</span></div>
+      <div class="day"><span class="d-r">$11.2k</span><div class="d-bar" style="height:224px"></div><span class="d-lab">Tue 24</span><span class="d-cost">prior $3.9k</span></div>
+      <div class="day"><span class="d-r">$8.7k</span><div class="d-bar" style="height:174px"></div><span class="d-lab">Wed 25</span><span class="d-cost">prior $3.7k</span></div>
+      <div class="day"><span class="d-r">$5.6k</span><div class="d-bar lo" style="height:112px"></div><span class="d-lab">Thu 26</span><span class="d-cost">prior $7.4k</span></div>
+      <div class="day"><span class="d-r">$7.4k</span><div class="d-bar" style="height:147px"></div><span class="d-lab">Fri 27</span><span class="d-cost">prior $6.0k</span></div>
+      <div class="day"><span class="d-r">$6.8k</span><div class="d-bar" style="height:136px"></div><span class="d-lab">Sat 28</span><span class="d-cost">prior $3.6k</span></div>
+    </div>
+    <div class="tiles">
+      <div class="tile good"><div class="t-lab">Store, that week</div><div class="t-val">$52,626</div>
+        <div class="t-note g">from $33,988, up 54.8%</div></div>
+      <div class="tile good"><div class="t-lab">Conversion rate</div><div class="t-val">7.87%</div>
+        <div class="t-note g">from 5.00% the week before</div></div>
+      <div class="tile"><div class="t-lab">Media, both platforms</div><div class="t-val">$2,414</div>
+        <div class="t-note">down 1.8% on the week before</div></div>
+    </div>
+    <p class="lede">We spent <b>less</b> money than the previous week and the store took <b>54.8% more</b>. The offer and
+    the SMS list did that, not the ads. Recart drove $3,922.67 across 21 orders in those seven days.</p>
+    <div class="note good"><b>Which supports the call you made.</b> A paid campaign was not what moved that week, and
+    building one in two days would not have changed the outcome. The lesson I take is that this business converts its
+    own list extremely well, and paid's job is to feed that list, not to carry the event.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 08</span><span class="sn-t">5:00 to 5:45</span></div><p>Black Friday week. We did not run a campaign, and it was the best week of the year. Fifty two and a half thousand through the store against thirty four the week before, up fifty five percent, on one point eight percent less media. Conversion went from five percent to seven point eight seven. And when you look at where it came from, Recart SMS drove nearly four thousand dollars across twenty one orders in those seven days. The offer and the list did that. So, John, the call you made was the right one. A campaign we built in two days would not have changed that week, and it would have cost money and goodwill to find that out. What I take from it is that this business converts its own list extremely well, and paid's job is to keep feeding that list, not to carry the event itself.</p></div>
+  </div><span class="pgn">08</span></section>
+
+<section class="slide" id="s9">
+  <div class="inner">
+    <span class="eb">29 November to 3 December</span>
+    <h2>This week, so far</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Google, five days</th><th>Spend</th><th>Reported value</th><th>Return</th><th>Conv.</th></tr></thead><tbody>
+      <tr><td>Performance Max</td><td>$166.60</td><td>$4,562.37</td><td class="ok">27.39x</td><td>27.00</td></tr>
+      <tr><td>Branded search</td><td>$218.49</td><td>$899.30</td><td>4.12x</td><td>12.00</td></tr>
+      <tr><td>Dynamic search</td><td>$28.92</td><td>$60.00</td><td>2.07x</td><td>2.00</td></tr>
+      <tr><td>Demand Gen</td><td>$140.06</td><td>$0.00</td><td class="dn">0.00x</td><td class="dn">0.00</td></tr>
+      <tr class="tot"><td><b>Total</b></td><td><b>$554.06</b></td><td><b>$5,521.67</b></td><td><b>9.97x</b></td><td><b>41.00</b></td></tr>
+      </tbody></table></div>
+    <div class="cols">
+      <div class="box key"><h4>Do not bank the 27x</h4>
+        <p>Performance Max shows 27 conversions from 85 clicks, a 14.82% conversion rate. Conversions are still maturing and a handful of Cellular Nutrition Program orders at $400 to $550 will be carrying most of that value. Treat it as directional only.</p></div>
+      <div class="box good"><h4>The store is running hot</h4>
+        <p>29 and 30 November converted at <b>10.43%</b>, the highest two days of the month, on $21,455 of gross sales. The post-Black-Friday tail has been unusually strong.</p></div>
+    </div>
+    <div class="note warn">Demand Gen has now spent <b>$378.28 since 22 November for nothing at all</b>. Twelve days,
+    no conversions on either system. I would switch it off tomorrow and I do not need approval for that, but I am
+    flagging it rather than doing it quietly.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 09</span><span class="sn-t">5:45 to 6:15</span></div><p>Quick look at the current week, Google only because the Meta export for this week is not in yet. Five days, five hundred and fifty four dollars, five and a half thousand reported back. Performance Max shows twenty seven times. Please do not bank that. It is twenty seven conversions from eighty five clicks and conversions are still maturing, and a couple of Cellular Nutrition Program orders at four to five hundred dollars each will be carrying most of that value. It is directional, not a result. The genuinely good news is on the store side. The twenty ninth and thirtieth converted at ten point four three percent, the two best days of the month, twenty one thousand dollars in two days. And Demand Gen has now burned three hundred and seventy eight dollars since the twenty second for absolutely nothing. I would turn it off tomorrow. I am not asking permission, I am telling you I am doing it rather than doing it quietly.</p></div>
+  </div><span class="pgn">09</span></section>
+<section class="slide" id="s10">
+  <div class="inner">
+    <span class="eb">Acquisition</span>
+    <h2>What a new customer actually costs us</h2>
+    <div class="tiles">
+      <div class="tile"><div class="t-lab">New customers, November</div><div class="t-val">135</div>
+        <div class="t-note">43 of them credited to paid</div></div>
+      <div class="tile warn"><div class="t-lab">Cost per new customer</div><div class="t-val">$244.83</div>
+        <div class="t-note r">all media over verified new customers</div></div>
+      <div class="tile"><div class="t-lab">Their first order</div><div class="t-val">$164.47</div>
+        <div class="t-note">returning customers spend $232.20</div></div>
+    </div>
+    <p class="lede">That is the honest number, and the first order does not cover it. Paid media at Tennant is not a
+    first-order business and never has been. The question is <b>how many orders it takes to clear</b>, and on the
+    only two products where cost of goods is loaded in Shopify the gross margin is <b>63.7%</b>.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Working it through</th><th>Order value</th><th>At 63.7% margin</th><th>Running position</th></tr></thead><tbody>
+      <tr><td>Acquisition cost</td><td class="sm2">n/a</td><td class="sm2">n/a</td><td class="dn">-$244.83</td></tr>
+      <tr><td>First order</td><td>$164.47</td><td>$104.77</td><td class="dn">-$140.06</td></tr>
+      <tr><td>Second order</td><td>$232.20</td><td>$147.91</td><td class="ok">+$7.85</td></tr>
+      <tr><td>Third order</td><td>$232.20</td><td>$147.91</td><td class="ok">+$155.76</td></tr>
+      </tbody></table></div>
+    <div class="note warn"><b>Two caveats, and they are large.</b> That 63.7% comes from two products covering 1.8% of
+    November's sales, because cost of goods is not loaded against the rest of the catalogue. And I have no cohort data,
+    so I cannot tell you what share of new customers reach a second order or how long it takes. Both are on the
+    next slide. Until I have them this is a method, not an answer.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 10</span><span class="sn-t">6:15 to 7:05</span></div><p>Right, the acquisition question, which is the thing you actually asked me for. A hundred and thirty five new customers in November, forty three of them credited to paid by Shopify. All media over those forty three is two hundred and forty four dollars eighty three per new customer. Their first order is a hundred and sixty four. So the first order does not cover the cost of getting them, and I want to be clear that it never has. This is not a first-order business. So the real question is how many orders it takes to clear, and the table works it through. At sixty three point seven percent margin you are a hundred and forty dollars down after the first order, roughly break even on the second, and a hundred and fifty five up on the third. That is a perfectly normal supplement business and it is fine. But I have to flag two holes. That margin number comes from two products that are one point eight percent of sales, because cost of goods is not loaded against anything else in Shopify. And I have no cohort data, so I cannot tell you what percentage of new customers ever place a second order. Until I have both of those, what you are looking at is a method, not an answer, and I would rather say that than give you a confident number I cannot stand behind.</p></div>
+  </div><span class="pgn">10</span></section>
+
+<section class="slide" id="s11">
+  <div class="inner">
+    <span class="eb">Priority one</span>
+    <h2>Google is not set up properly, and here is the bill</h2>
+    <div class="tw"><table>
+      <thead><tr><th>The gap</th><th>Evidence</th><th>What it costs</th></tr></thead><tbody>
+      <tr><td>No images, headlines or descriptions in the Performance Max asset group</td><td>Display network: <b>$0.11 and 0 clicks</b> all month</td><td>No Display, Discover, Gmail or YouTube at all</td></tr>
+      <tr><td>No audience signal or search themes</td><td>Ad strength Poor, optimisation score <b>55.8%</b></td><td>87.06% of impression share lost to rank</td></tr>
+      <tr><td>Campaign parameter not resolving</td><td>671 clicks, <b>48 sessions</b> in Shopify</td><td>$16,644 of claimed revenue unverifiable</td></tr>
+      <tr><td>Logo files still not supplied</td><td>1:1 1200x1200 and 4:1 1200x300 transparent PNG</td><td>Hard block on most PMax formats</td></tr>
+      <tr><td>Branded phrase group is paying 87% more per click than exact</td><td>$6.02 against $3.22 per click</td><td>Half the brand budget, a third of the clicks</td></tr>
+      <tr><td>Ads disapproved on branded search</td><td>Campaign status says so, reason not yet pulled</td><td>Unknown, likely healthcare policy</td></tr>
+      <tr><td>Non-brand iodine keywords sit inside the budget-capped brand campaign</td><td><b>$0.00 spent all month</b> on five of them</td><td>They will never serve where they are</td></tr>
+      </tbody></table></div>
+    <div class="note"><b>The one that surprised me.</b> Google is already picking up real non-brand iodine demand almost
+    for free: 45 search terms containing lugol or iodine, 732 impressions, <b>$36.04 of cost</b> for the entire month.
+    We spent $3,779.12 chasing the same customer on Meta.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 11</span><span class="sn-t">7:05 to 7:55</span></div><p>Your first priority, Google set up properly. I have put a cost against every gap rather than just listing them. The asset group has no images, no headlines, no descriptions, and the proof is that the display network took eleven cents and zero clicks for the entire month. We are invisible on Display, Discover, Gmail and YouTube, which for an audience that is fifty seven percent over fifty five is exactly where they are. No audience signal, so ad strength is Poor and we lose eighty seven percent of impression share to rank. The campaign parameter is not resolving, which is why Shopify only saw forty eight sessions from six hundred and seventy one clicks, and that is why I cannot verify sixteen thousand dollars of claimed revenue. The logo files are still not here, and they are a hard block. On branded, the phrase group is paying six dollars a click against three twenty two on exact, so half the brand budget is buying a third of the clicks. And five non-brand iodine keywords are sitting inside the budget-capped brand campaign where they have spent nothing at all. The one that surprised me is at the bottom. Google is already picking up forty five iodine search terms, seven hundred impressions, for thirty six dollars for the whole month. We spent three thousand seven hundred chasing the same person on Meta.</p></div>
+  </div><span class="pgn">11</span></section>
+
+<section class="slide" id="s12">
+  <div class="inner">
+    <span class="eb">Priority two</span>
+    <h2>Iodine, and the $55 question</h2>
+    <div class="cols">
+      <div class="box warn"><h4>What Meta says</h4>
+        <p>$3,779.12 spent, 34 purchases, <b>$111.15</b> each, 0.81x return, $61.78 CPM.</p></div>
+      <div class="box warn"><h4>What Shopify says</h4>
+        <p>1,010 sessions, 27 orders, $2,208.87, <b>26 new customers at $145.35</b> each, 0.60x return.</p></div>
+      <div class="box key"><h4>Where they agree</h4>
+        <p>The first order through that campaign is worth <b>$81.81</b>. At 63.7% margin that is $52.11 of gross profit against $145.35 of cost.</p></div>
+    </div>
+    <p class="lede">So each iodine customer arrives <b>$93.24 down</b> and needs roughly <b>2.8 orders</b> to clear.
+    Against your $55 target, cost per purchase has to fall by half. The honest answer is that it can, but not
+    on cold traffic with this creative and not at an $82 order value.</p>
+    <div class="tw"><table>
+      <thead><tr><th>Where iodine demand is cheapest</th><th>Spend, November</th><th>What we got</th></tr></thead><tbody>
+      <tr><td>Meta cold acquisition</td><td><b>$3,779.12</b></td><td>26 new customers at $145.35</td></tr>
+      <tr><td>Google search terms containing lugol or iodine</td><td><b>$36.04</b></td><td>45 terms, 732 impressions, 17 clicks</td></tr>
+      <tr><td>Lugol's Iodine Plus, all channels</td><td class="sm2">n/a</td><td>291 units, $17,237.53 of net sales</td></tr>
+      </tbody></table></div>
+    <div class="note good"><b>My recommendation.</b> Stop iodine as a cold Meta campaign. Build the non-brand iodine
+    search campaign properly with its own budget, where the intent already exists and the clicks cost a few dollars,
+    and let Meta earn its way back in with one new static held to a <b>$40 verified cost per purchase in Shopify</b>
+    on a $30 a day test. That turns a $3,779 question into a $900 one.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 12</span><span class="sn-t">7:55 to 8:45</span></div><p>Iodine, and the fifty five dollar question you raised. I have put both systems side by side because for once they broadly agree. Meta says a hundred and eleven dollars per purchase. Shopify says a hundred and forty five per new customer. And they agree on the thing that matters, which is that the first order through that campaign is eighty two dollars. At sixty four percent margin that is fifty two dollars of gross profit against a hundred and forty five of cost, so every iodine customer arrives ninety three dollars down and needs just under three orders to clear. Can we hit fifty five? Yes in principle, our best static buys a purchase for thirteen dollars. But not on cold traffic with this creative and not on an eighty two dollar order. And then look at the middle row of that table, because it is the whole argument. We spent three thousand seven hundred on Meta chasing iodine customers, and Google picked up forty five iodine search terms for thirty six dollars. So my recommendation is to stop iodine as a cold Meta campaign, build the non-brand search campaign properly where the intent already exists, and make Meta earn its way back with one new static held to a forty dollar verified cost per purchase on a thirty dollar a day test. That turns a three thousand seven hundred dollar question into a nine hundred dollar one.</p></div>
+  </div><span class="pgn">12</span></section>
+
+<section class="slide" id="s13">
+  <div class="inner">
+    <span class="eb">Priority three</span>
+    <h2>Retargeting: the pool is too small and far too hot</h2>
+    <div class="tiles">
+      <div class="tile warn"><div class="t-lab">People reached, all month</div><div class="t-val">3,899</div>
+        <div class="t-note r">one live ad set out of four</div></div>
+      <div class="tile warn"><div class="t-lab">Frequency</div><div class="t-val">19.25</div>
+        <div class="t-note r">each person saw it 19 times</div></div>
+      <div class="tile warn"><div class="t-lab">Orders in Shopify</div><div class="t-val">0</div>
+        <div class="t-note r">from 294 recorded visits</div></div>
+    </div>
+    <p class="lede">The structural answer to your question is that there is no structure. One of four ad sets is doing
+    98% of the spend, two have been inactive all month, and the whole campaign is showing the same two ads to
+    fewer than four thousand people nineteen times each.</p>
+    <div class="cols">
+      <div class="box"><h4>1. High intent, 7 days</h4>
+        <p>Added to cart or began checkout, excluding anyone who bought in the last 30 days. Frequency cap 3 per week. This is where the money should sit.</p></div>
+      <div class="box"><h4>2. Product viewers, 14 days</h4>
+        <p>Viewed a product page, excluding group one and recent purchasers. Different creative: objection handling, not a reminder.</p></div>
+      <div class="box"><h4>3. Engaged, 90 days</h4>
+        <p>Instagram and Facebook engagers, 50% video viewers, and the customer list uploaded. This is what widens a 3,899 person pool to something fundable.</p></div>
+    </div>
+    <div class="note"><b>Budget stays at $29 a day until it produces orders Shopify can see.</b> One post ID per creative
+    across all three ad sets so engagement compounds, purchasers excluded everywhere, and every ad set judged on
+    Shopify orders rather than Meta's reported value. If it works at $29 it earns more. Not before.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 13</span><span class="sn-t">8:45 to 9:30</span></div><p>Your third question was what the best structure for retargeting is. The honest answer is that right now there is no structure. There are four ad sets, two of them have been switched off all month, one spent seventeen dollars, and one is doing ninety eight percent of the work. That one ad set reached three thousand eight hundred and ninety nine people and showed them the same two ads nineteen times each over the month. Nineteen. That is why the CPM is low and the orders are nothing. We have burnt the pool. So here is what I would build. Three ad sets by intent depth. First, people who added to cart or started checkout in the last seven days, excluding anyone who bought in the last thirty, with a frequency cap of three a week. That is where the money goes. Second, product page viewers in fourteen days with different creative, objection handling rather than a reminder. Third, engagers over ninety days plus the customer list uploaded, and that third one is what turns a four thousand person pool into something you can actually fund. And the budget stays at twenty nine dollars until it produces orders that Shopify can see. If it works at twenty nine it earns more. Not before.</p></div>
+  </div><span class="pgn">13</span></section>
+
+<section class="slide" id="s14">
+  <div class="inner">
+    <span class="eb">Priority four</span>
+    <h2>Restore is already the business. This is amplification, not a launch.</h2>
+    <div class="tiles">
+      <div class="tile key"><div class="t-lab">Restore, net sales in November</div><div class="t-val">$87,894</div>
+        <div class="t-note">54.3% of everything the store sold</div></div>
+      <div class="tile"><div class="t-lab">Units</div><div class="t-val">424</div>
+        <div class="t-note">across Pro Vanilla, Pro Veggie and Veggie</div></div>
+      <div class="tile good"><div class="t-lab">Existing branded demand</div><div class="t-val">35.5%</div>
+        <div class="t-note g">click through on "dr tennant restore", $51.73 spent</div></div>
+    </div>
+    <div class="tw"><table>
+      <thead><tr><th>Phase</th><th>What happens</th><th>Media cost</th><th>Gate to the next phase</th></tr></thead><tbody>
+      <tr><td>1. Weeks 1 to 2</td><td>Fix the campaign parameter, load the assets, build a Restore-only asset group in Performance Max</td><td><b>$0</b></td><td>Shopify sessions match Google clicks</td></tr>
+      <tr><td>2. Weeks 3 to 6</td><td>Non-brand search on Restore terms, own campaign, own budget</td><td><b>$700</b><span class="sm2"> ($25/day)</span></td><td>Verified cost per order under $90 in Shopify</td></tr>
+      <tr><td>3. Weeks 7 to 10</td><td>Meta cold, three statics against one another, warm audiences first</td><td><b>$1,120</b><span class="sm2"> ($40/day)</span></td><td>Verified cost per purchase under $40</td></tr>
+      <tr class="tot"><td><b>To a verified answer</b></td><td class="sm2">plus creative</td><td><b>$1,820</b></td><td class="sm2">then scale on evidence only</td></tr>
+      </tbody></table></div>
+    <div class="note warn"><b>What I need from Terri before I can cost the scale phase.</b> Cost of goods on the three
+    Restore lines, and the target acquisition cost she is willing to pay. Without the first I am guessing at margin,
+    and without the second I have no number to optimise against. The test phase above can start without either.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 14</span><span class="sn-t">9:30 to 10:15</span></div><p>And the fourth one, Restore. The first thing to say is that Restore is already fifty four percent of everything the store sells. Eighty eight thousand dollars in November across four hundred and twenty four units. So this is not a launch, it is amplification, and that changes how I would spend the money. There is also existing search demand we are barely touching. The exact keyword for dr tennant restore has a thirty five percent click through rate and has cost fifty one dollars all month. So, three phases, each one gated. Weeks one and two cost nothing, that is fixing the tracking and loading the assets, and we do not move on until Shopify sessions match Google clicks. Weeks three to six, non-brand Restore search, seven hundred dollars, and we only continue if a verified order costs under ninety. Weeks seven to ten, Meta cold, eleven hundred and twenty, gated on a forty dollar verified cost per purchase. Eighteen hundred and twenty dollars of media to get to an answer we can actually trust, and then we scale on evidence. Terri, two things I need from you before I can cost the scale phase. Cost of goods on the three Restore lines, and the acquisition cost you are willing to pay. The test phase can start without either.</p></div>
+  </div><span class="pgn">14</span></section>
+
+<section class="slide" id="s15">
+  <div class="inner">
+    <span class="eb">The change</span>
+    <h2>Stop $160 a day of unproven spend. Redeploy $20 of it.</h2>
+    <div class="tw"><table>
+      <thead><tr><th>Line</th><th>Now</th><th>Proposed</th><th>Why</th></tr></thead><tbody>
+      <tr><td>Demand Gen</td><td>$35</td><td class="dn"><b>$0</b></td><td>0.27x lifetime, zero conversions in twelve days, both systems agree</td></tr>
+      <tr><td>Meta, iodine cold</td><td>$125</td><td class="dn"><b>$0</b></td><td>0.81x on Meta, 0.60x in Shopify, $145 per new customer on an $82 order</td></tr>
+      <tr><td>Branded search</td><td>$55</td><td class="ok"><b>$75</b></td><td>The only line both systems verify, and still capped at 29.55% lost to budget</td></tr>
+      <tr><td>Performance Max</td><td>$50</td><td>$50</td><td>Only 2.76% lost to budget. Assets first, money after</td></tr>
+      <tr><td>Meta, omnipresent</td><td>$45</td><td>$45</td><td>3 orders on 595 visits. Instrument it before funding it</td></tr>
+      <tr><td>Meta, retargeting</td><td>$29</td><td>$29</td><td>Rebuild the structure at the current budget</td></tr>
+      <tr><td>Dynamic search</td><td>$7.50</td><td>$7.50</td><td>Recovered to 1.40x for the month. I was wrong to call for pausing it</td></tr>
+      <tr class="tot"><td><b>Daily</b></td><td><b>$346.50</b></td><td><b>$206.50</b></td><td class="sm2">$4,200 a month released</td></tr>
+      </tbody></table></div>
+    <div class="note good"><b>The whole Restore test costs $1,820.</b> Stopping Demand Gen and iodine cold releases
+    $4,200 a month. The test pays for itself more than twice over out of money we are currently losing, and Terri
+    does not have to find new budget to answer the Restore question.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 15</span><span class="sn-t">10:15 to 10:55</span></div><p>So here is what I would actually do, and it is mostly subtraction. Demand Gen to zero, nought point two seven lifetime and twelve days of nothing, and both systems agree on that. Iodine cold to zero, both systems agree on that too. That releases a hundred and sixty dollars a day. I am only putting twenty of it back, into branded, because branded is the one campaign where Google's number and Shopify's number land within four percent of each other, and it is still turning away thirty percent of our own brand searches on budget. Everything else holds. Performance Max holds because it is only two point seven percent short on budget, so money does nothing until the assets are in. Omnipresent holds because three orders on five hundred and ninety five visits is not something I will fund more of until I can measure it. Retargeting holds while we rebuild the structure. And dynamic search holds, which means I was wrong three weeks ago when I told you to pause it, it has recovered. Net effect, we go from three hundred and forty six fifty a day to two hundred and six fifty, and we release four thousand two hundred a month. The Restore test costs eighteen hundred and twenty. So Terri, you do not have to find budget for it. It pays for itself twice over out of money we are currently losing.</p></div>
+  </div><span class="pgn">15</span></section>
+
+<section class="slide" id="s16">
+  <div class="inner">
+    <span class="eb">Data gaps</span>
+    <h2>What I need to make this precise rather than directional</h2>
+    <div class="tw"><table>
+      <thead><tr><th>What is missing</th><th>What it blocks</th><th>Where it comes from</th></tr></thead><tbody>
+      <tr><td><b>Cost of goods on the catalogue</b><span class="sm2">, only 2 products are loaded, 1.8% of sales</span></td><td>Every CAC answer, margin tiering in the feed, the Restore scale costing</td><td>Shopify product cost fields</td></tr>
+      <tr><td><b>Customer cohort analysis</b></td><td>Repeat rate, time to second order, payback period by acquisition channel</td><td>Shopify, cohort report, 12 months</td></tr>
+      <tr><td><b>Sessions by channel, November 2025</b></td><td>Why the store is down $29,289 year on year</td><td>Shopify, sessions by referrer</td></tr>
+      <tr><td><b>Subscription and recurring order split</b></td><td>Roughly half of store revenue has no session attached. I need to know how much of that is subscription before judging attribution</td><td>Shopify or the subscription app</td></tr>
+      <tr><td><b>Meta export, 1 to 31 October and 29 Nov to 3 Dec</b></td><td>Month on month on Meta, and this week's Meta picture</td><td>Ads Manager, same columns</td></tr>
+      <tr><td><b>Email revenue</b><span class="sm2">, Klaviyo does not appear in Shopify's channels at all</span></td><td>Whether email is untracked or not running. Recart SMS alone did $9,534.34</td><td>Klaviyo, or confirmation it is off</td></tr>
+      <tr><td><b>Merchant Center disapproval reasons</b></td><td>N1O1 and the branded ad disapprovals</td><td>Merchant Center and Google Ads access</td></tr>
+      <tr><td><b>Logo files</b><span class="sm2">, 1:1 1200x1200 and 4:1 1200x300 transparent PNG</span></td><td>Performance Max serving on most formats</td><td>Royd, outstanding since 18 November</td></tr>
+      </tbody></table></div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 16</span><span class="sn-t">10:55 to 11:30</span></div><p>Before the asks, this is what I am missing, and I would rather show you the list than quietly guess. The big one is cost of goods. Only two products in Shopify have a cost loaded against them, which is one point eight percent of sales, so every margin number in this deck rests on those two. Second, cohort data, because without it I cannot tell you the repeat rate or the payback period, and that is the actual answer to the CAC question. Third, last November's sessions by channel, which is the only way to explain the twenty nine thousand dollar hole. Fourth, the subscription split, because about half of store revenue has no session attached to it and I need to know how much of that is recurring before I judge any attribution. Then Meta's October export, Klaviyo, which does not appear in Shopify's channel list at all so either it is untracked or it is not running, the Merchant Center disapproval reasons, and the logo files from Royd which have now been outstanding since the eighteenth of November. None of these stop the work. They all stop me being precise.</p></div>
+  </div><span class="pgn">16</span></section>
+
+<section class="slide" id="s17">
+  <div class="inner">
+    <span class="eb">Thursday</span>
+    <h2>Four asks, in the order you set them</h2>
+    <div class="asks">
+      <div class="ask"><span class="ask-n">01</span><div><div class="ask-t">Approve the two stops and the branded increase</div>
+        <div class="ask-w">John, on the call</div>
+        <p>Demand Gen and iodine cold to zero, branded from $55 to $75. Releases $4,200 a month and needs nothing new from anyone.</p></div></div>
+      <div class="ask"><span class="ask-n">02</span><div><div class="ask-t">Logo files and the cost of goods</div>
+        <div class="ask-w">Royd and Terri, this week</div>
+        <p>Square and wide transparent PNG from Royd. Cost of goods loaded against the catalogue, starting with the three Restore lines, from Terri. These two unblock most of the deck.</p></div></div>
+      <div class="ask"><span class="ask-n">03</span><div><div class="ask-t">A decision on the Restore test</div>
+        <div class="ask-w">Terri and John, by Friday</div>
+        <p>$1,820 of media across ten weeks, gated at every phase, funded out of what we stop wasting. I would start phase one regardless since it costs nothing.</p></div></div>
+      <div class="ask"><span class="ask-n">04</span><div><div class="ask-t">Agree how we report from here</div>
+        <div class="ask-w">All of us, Thursday</div>
+        <p>Shopify orders and new customers as the measure, platform return as a secondary signal only. On this month's numbers that is the difference between calling it 5.66x and calling it 1.79x, and I would rather we argued about the right one.</p></div></div>
+    </div>
+    <div class="note">Shopify cohort, cost of goods and last year's channel data would let me bring a proper
+    lifetime value and payback model to the following session, which is what the Restore scale decision really needs.</div>
+    <div class="sn"><div class="sn-h"><span class="sn-k">Slide 17</span><span class="sn-t">11:30 to 12:00</span></div><p>Four asks, in your order. One, approve the two stops and the small branded increase. That releases four thousand two hundred a month and needs nothing from anybody. Two, the logo files from Royd and cost of goods from Terri, because those two unblock most of what is in this deck. Three, a decision on the Restore test, eighteen hundred and twenty dollars across ten weeks, gated at every phase, funded out of what we stop wasting. I would start phase one on Monday regardless because it costs nothing, it is just fixing the tracking. And four, and this is the one I care about most, let us agree how we report from here. Shopify orders and new customers as the measure, platform return as a secondary signal. On this month's numbers that is the difference between me telling you we did five point six six times and telling you we did one point seven nine, and I would much rather we spent our time arguing about the right number than celebrating the wrong one. Happy to take questions.</p></div>
+  </div><span class="pgn">17</span></section>
+
+<script>
+(function(){
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var dots=Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){ if(!en.isIntersecting) return;
+        var i=slides.indexOf(en.target);
+        dots.forEach(function(d,j){ d.setAttribute('aria-current', j===i?'true':'false'); }); });
+    },{threshold:0.5});
+    slides.forEach(function(s){ io.observe(s); });
+  }
+  function current(){ var b=0,bd=Infinity;
+    slides.forEach(function(s,i){ var d=Math.abs(s.getBoundingClientRect().top); if(d<bd){bd=d;b=i;} });
+    return b; }
+  document.addEventListener('keydown',function(ev){
+    if(ev.target&&/^(INPUT|TEXTAREA)$/.test(ev.target.tagName)) return;
+    var i=current(), go=null;
+    if(ev.key==='ArrowDown'||ev.key==='PageDown'||ev.key===' ') go=i+1;
+    if(ev.key==='ArrowUp'||ev.key==='PageUp') go=i-1;
+    if(ev.key==='Home') go=0;
+    if(ev.key==='End') go=slides.length-1;
+    if(ev.key==='n'||ev.key==='N'){ document.getElementById('nt').click(); return; }
+    if(go===null) return;
+    go=Math.max(0,Math.min(slides.length-1,go)); ev.preventDefault();
+    slides[go].scrollIntoView({behavior:'smooth',block:'start'});
+  });
+  var nt=document.getElementById('nt');
+  nt.addEventListener('click',function(){
+    var on=document.body.classList.toggle('notes');
+    nt.setAttribute('aria-pressed', on?'true':'false');
+  });
+  var clock=document.getElementById('clock'), t0=null, tick=null;
+  function paint(){ var s=t0?Math.floor((Date.now()-t0)/1000):0;
+    clock.textContent=Math.floor(s/60)+':'+('0'+(s%60)).slice(-2);
+    clock.classList.toggle('over', s>720); }
+  clock.addEventListener('click',function(){
+    if(tick){ clearInterval(tick); tick=null; t0=null; paint(); return; }
+    t0=Date.now(); paint(); tick=setInterval(paint,250); });
+})();
+</script>
+</body></html>
